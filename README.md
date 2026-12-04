@@ -1,33 +1,42 @@
-# Atividade 5.1 — Infraestrutura Kubernetes
+# Atividades 5.1 e 5.2 — Kubernetes e autoscaling
 
-**Grupo 23 — UFCG / POI**  
-Arthur Vidal Regis Gouveia — 123110755  
-Pedro Henriques Barros Pereira — 123110565
+**Grupo 23 — UFCG / Provisionamento e Operação de Infraestruturas**
 
-Três APIs FastAPI executadas em Kubernetes (Minikube) numa VM Ubuntu 24.04 do OpenStack LSD, com acesso externo pelo Octavia.
+- Arthur Vidal Regis Gouveia — 123110755
+- Pedro Henriques Barros Pereira — 123110565
 
-## Ambiente
+Utilizamos três APIs FastAPI em um cluster Kubernetes (Minikube) em uma VM Ubuntu 24.04 do OpenStack LSD, com acesso externo pelo Octavia. Na atividade 5.2, avaliamos o provisionamento horizontal (HPA) e vertical (VPA) nessa mesma infraestrutura.
 
-- **VM:** `vm-arthur-pedro-k8s`
-- **ID:** `2efda93b-1f22-4bfa-bd5a-9b750b5b44b5`
-- **Flavor:** `general.large` (4 vCPUs, 8 GiB RAM)
-- **IP privado:** `10.5.10.123`
-- **Cluster:** Minikube, um nó `Ready`
-- **Namespace:** `poi-atividade5`
+## Atividades
+
+| Atividade | Documentação |
+| --- | --- |
+| 5.1 — Infraestrutura Kubernetes | [Ambiente, implantação e validação](documentacao/Atividade-5.1-Infraestrutura-Kubernetes.md) |
+| 5.2 — Provisionamento horizontal e vertical | [Políticas, testes e resultados](atividade-5.2/README.md) · [Análise técnica](documentacao/Atividade-5.2-Autoscaling-HPA-VPA.md) |
 
 ## Aplicações
 
-| Aplicação | Docker Hub | Deployment | Service | URL pública |
-| --- | --- | --- | --- | --- |
-| CPU | [poi-cpu](https://hub.docker.com/r/arthuurvidaal/poi-cpu) | [YAML](kubernetes/cpu-deployment.yaml) | [YAML](kubernetes/cpu-service.yaml) | [API](http://150.165.85.77:18001/health) |
-| Memória | [poi-memory](https://hub.docker.com/r/arthuurvidaal/poi-memory) | [YAML](kubernetes/memory-deployment.yaml) | [YAML](kubernetes/memory-service.yaml) | [API](http://150.165.85.77:18002/health) |
-| I/O | [poi-io](https://hub.docker.com/r/arthuurvidaal/poi-io) | [YAML](kubernetes/io-deployment.yaml) | [YAML](kubernetes/io-service.yaml) | [API](http://150.165.85.77:18003/health) |
+| Aplicação | Verificação de saúde | Teste funcional |
+| --- | --- | --- |
+| CPU-bound | [/health](http://150.165.85.77:18001/health) | [/primos](http://150.165.85.77:18001/primos?limite=10000) |
+| Memory-bound | [/health](http://150.165.85.77:18002/health) | [/memoria](http://150.165.85.77:18002/memoria?tamanho_mb=10) |
+| I/O-bound | [/health](http://150.165.85.77:18003/health) | [/arquivo](http://150.165.85.77:18003/arquivo?tamanho_mb=1&operacoes=1) |
 
-As três imagens usam a tag `atividade4`. Os manifestos utilizam Deployments e Services `NodePort`. O tráfego do Octavia chega aos Services por encaminhamentos `kubectl port-forward` supervisionados pelo `systemd`.
+Os endereços dependem da disponibilidade da infraestrutura acadêmica. A [evidência final](atividade-5.2/complementar/consolidacao/evidencia-final-2026-12-04.txt) registra HTTP 200 nas três APIs após os experimentos; não é uma verificação em tempo real.
 
-## Verificação
+## Organização do repositório
 
-Na VM Kubernetes:
+- [`aplicacoes/`](aplicacoes/README.md) — código-fonte, endpoints e imagens Docker.
+- [`kubernetes/`](kubernetes/) — Namespace, Deployments e Services.
+- [`scripts/`](scripts/) — instalação, inicialização e validação da infraestrutura.
+- [`systemd/`](systemd/README.md) — inicialização automática e encaminhamentos.
+- [`evidencias/`](evidencias/) — capturas da atividade 5.1.
+- [`atividade-5.2/`](atividade-5.2/README.md) — manifestos HPA/VPA, cargas, dados e gráficos.
+- [`documentacao/`](documentacao/) — documentação técnica das duas atividades.
+
+## Verificação rápida
+
+Na VM, a partir da raiz do repositório:
 
 ```bash
 minikube status
@@ -37,37 +46,4 @@ bash scripts/validar-cluster.sh
 bash scripts/testar-aplicacoes.sh
 ```
 
-Em 26/11/2026, os três Pods estavam `Running`, os Deployments concluíram o rollout e os testes funcionais passaram. Foram obtidas **9/9 respostas positivas** nas consultas públicas de `/health`; os serviços e o cluster também foram verificados após reinicialização.
-
-## Estrutura
-
-- [`kubernetes/`](kubernetes/) — sete manifestos YAML.
-- [`scripts/`](scripts/) — instalação e validação.
-- [`documentacao/Atividade-5.1-Infraestrutura-Kubernetes.md`](documentacao/Atividade-5.1-Infraestrutura-Kubernetes.md) — resumo técnico.
-
-## Código-fonte das aplicações e configuração de inicialização
-
-- [Código das três APIs](aplicacoes/README.md) — cópias dos arquivos `main.py` publicados originalmente em [atividade-2-poi](https://github.com/ArthurVidalRegisGouveia/atividade-2-poi). 
-- [Configurações reais dos serviços systemd](systemd/README.md) — quatro unidades transcritas da saída de `sudo systemctl cat` executada na VM.
-- [Evidências visuais](evidencias/) — oito capturas validadas, incluindo cluster, Deployments, rollouts, serviços e testes pelo Octavia.
-
-
-## Atividade 5.2 — Autoscaling com HPA e VPA
-
-Em 28/11/2026 foram executados 12 cenarios experimentais:
-seis com HPA e seis com VPA, envolvendo as aplicacoes CPU-bound,
-Memory-bound e IO-bound.
-
-- HPA: politicas de utilizacao-alvo de 50% e 75%.
-- VPA: modos `Off` e `InPlaceOrRecreate`.
-- Duracao nominal de cada teste: 120 segundos.
-- Resultados: metricas, logs, eventos e nove graficos PNG.
-
-**Relatorio completo:**
-[Atividade 5.2 — Autoscaling HPA e VPA](documentacao/Atividade-5.2-Autoscaling-HPA-VPA.md).
-
-**Artefatos:** [atividade-5.2/](atividade-5.2/).
-
-O desempenho observado deve ser interpretado considerando as
-limitacoes metodologicas descritas no relatorio, especialmente
-a diferenca no numero de replicas entre os testes VPA.
+Ao final dos experimentos, as aplicações foram restauradas para uma réplica cada, com os recursos originais e sem políticas HPA/VPA ativas. A atividade 5.2 reúne 12 cenários iniciais e 24 complementares, incluindo dois níveis de demanda e medição de latência.
