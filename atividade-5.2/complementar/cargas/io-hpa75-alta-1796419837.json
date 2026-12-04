@@ -1,0 +1,52 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "exp-io-hpa75-alta-1796419837",
+    "namespace": "poi-atividade5"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 210,
+    "template": {
+      "spec": {
+        "restartPolicy": "Never",
+        "containers": [
+          {
+            "name": "gerador",
+            "image": "curlimages/curl:8.12.1",
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "32Mi"
+              },
+              "limits": {
+                "cpu": "200m",
+                "memory": "128Mi"
+              }
+            },
+            "env": [
+              {
+                "name": "URL",
+                "value": "http://poi-io:8003/arquivo?tamanho_mb=4&operacoes=3"
+              },
+              {
+                "name": "CLIENTES",
+                "value": "4"
+              },
+              {
+                "name": "DURACAO",
+                "value": "120"
+              }
+            ],
+            "command": [
+              "/bin/sh",
+              "-c",
+              "\ninicio=$(date +%s)\nfim=$((inicio + DURACAO))\n\necho \"INICIO,$inicio\"\necho \"cliente,inicio_epoch,fim_epoch,http_code,tempo_total_s,curl_exit\"\n\ncliente=1\n\nwhile [ \"$cliente\" -le \"$CLIENTES\" ]; do\n    (\n        while [ \"$(date +%s)\" -lt \"$fim\" ]; do\n            t0=$(date +%s)\n\n            resposta=$(curl -sS \\\n                --connect-timeout 5 \\\n                --max-time 15 \\\n                -o /dev/null \\\n                -w '%{http_code},%{time_total}' \\\n                \"$URL\" 2>/dev/null)\n\n            rc=$?\n            t1=$(date +%s)\n\n            printf '%s,%s,%s,%s,%s\\n' \\\n                \"$cliente\" \"$t0\" \"$t1\" \"$resposta\" \"$rc\"\n        done\n    ) &\n\n    cliente=$((cliente + 1))\ndone\n\nwait\n\necho \"FIM,$(date +%s)\"\n"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

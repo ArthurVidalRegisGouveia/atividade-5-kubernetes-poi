@@ -1,0 +1,2 @@
+cenario,duracao_real_s,clientes_observados,requisicoes_total,sucessos,http_503,outras_falhas,falhas_curl,linhas_invalidas,taxa_sucesso_pct,vazao_total_req_s,vazao_sucesso_req_s,latencia_media_ms,latencia_min_ms,latencia_p50_ms,latencia_p95_ms,latencia_p99_ms,latencia_max_ms
+cpu-hpa75-alta-1796414408,120,4,757,757,0,0,0,0,100.0,6.3083,6.3083,537.5826,115.099,564.883,967.9084,1076.4783,1278.463

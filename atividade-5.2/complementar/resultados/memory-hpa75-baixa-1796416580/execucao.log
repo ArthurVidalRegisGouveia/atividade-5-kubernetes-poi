@@ -1,0 +1,62 @@
+===== CENARIO =====
+Aplicacao: memory
+Politica: hpa75
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-hpa75-baixa-1796416580 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-hpa75-baixa-1796416580 created
+job.batch/exp-memory-hpa75-baixa-1796416580 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-hpa75-baixa-1796416580",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 104,
+  "sucessos": 104,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 0.8667,
+  "vazao_sucesso_req_s": 0.8667,
+  "latencia_media_ms": 1110.868,
+  "latencia_min_ms": 1075.276,
+  "latencia_p50_ms": 1102.646,
+  "latencia_p95_ms": 1166.7626,
+  "latencia_p99_ms": 1179.3492,
+  "latencia_max_ms": 1183.732
+}
+
+Codigos HTTP:
+Counter({'200': 104})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-hpa75-baixa-1796416580" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-memory-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-hpa75-baixa-1796416580

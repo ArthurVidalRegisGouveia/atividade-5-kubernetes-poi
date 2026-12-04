@@ -1,0 +1,54 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"name":"poi-memory-hpa","namespace":"poi-atividade5"},"spec":{"maxReplicas":2,"metrics":[{"resource":{"name":"memory","target":{"averageUtilization":75,"type":"Utilization"}},"type":"Resource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"poi-memory"}}}
+  creationTimestamp: "2026-12-04T20:43:29Z"
+  generation: 1
+  name: poi-memory-hpa
+  namespace: poi-atividade5
+  resourceVersion: "706496"
+  uid: e8476874-4788-4b5b-a91b-0b49289b4ddd
+spec:
+  maxReplicas: 2
+  metrics:
+  - resource:
+      name: memory
+      target:
+        averageUtilization: 75
+        type: Utilization
+    type: Resource
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: poi-memory
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-04T20:43:29Z"
+    message: recommended size matches current size
+    reason: ReadyForNewScale
+    status: "True"
+    type: AbleToScale
+  - lastTransitionTime: "2026-12-04T20:43:29Z"
+    message: the HPA was able to successfully calculate a replica count from memory
+      resource utilization (percentage of request)
+    reason: ValidMetricFound
+    status: "True"
+    type: ScalingActive
+  - lastTransitionTime: "2026-12-04T20:43:29Z"
+    message: the desired count is within the acceptable range
+    reason: DesiredWithinRange
+    status: "False"
+    type: ScalingLimited
+  currentMetrics:
+  - resource:
+      current:
+        averageUtilization: 13
+        averageValue: 34732Ki
+      name: memory
+    type: Resource
+  currentReplicas: 1
+  desiredReplicas: 1
+  observedGeneration: 1

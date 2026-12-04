@@ -1,0 +1,20 @@
+{
+  "cenario": "io-hpa75-baixa-1796419481",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 919,
+  "sucessos": 919,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 7.6583,
+  "vazao_sucesso_req_s": 7.6583,
+  "latencia_media_ms": 96.3046,
+  "latencia_min_ms": 67.293,
+  "latencia_p50_ms": 88.475,
+  "latencia_p95_ms": 165.5129,
+  "latencia_p99_ms": 173.9636,
+  "latencia_max_ms": 201.213
+}

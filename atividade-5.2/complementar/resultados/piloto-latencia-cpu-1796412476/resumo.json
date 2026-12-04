@@ -1,0 +1,20 @@
+{
+  "cenario": "piloto-latencia-cpu-1796412476",
+  "duracao_real_s": 30,
+  "clientes_observados": 1,
+  "requisicoes_total": 167,
+  "sucessos": 167,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 5.5667,
+  "vazao_sucesso_req_s": 5.5667,
+  "latencia_media_ms": 144.7979,
+  "latencia_min_ms": 114.76,
+  "latencia_p50_ms": 138.741,
+  "latencia_p95_ms": 201.1392,
+  "latencia_p99_ms": 239.7379,
+  "latencia_max_ms": 256.903
+}

@@ -1,0 +1,1678 @@
+===== INICIO DA BATERIA =====
+Fri Dec  4 19:48:15 UTC 2026
+
+========================================
+CENARIO 1/24
+cpu | hpa50 | baixa
+========================================
+===== CENARIO =====
+Aplicacao: cpu
+Politica: hpa50
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-cpu-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-cpu-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-cpu-hpa50-baixa-1796413696 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-cpu-hpa50-baixa-1796413696 created
+job.batch/exp-cpu-hpa50-baixa-1796413696 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "cpu-hpa50-baixa-1796413696",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 709,
+  "sucessos": 709,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 5.9083,
+  "vazao_sucesso_req_s": 5.9083,
+  "latencia_media_ms": 140.3428,
+  "latencia_min_ms": 114.833,
+  "latencia_p50_ms": 131.263,
+  "latencia_p95_ms": 194.0164,
+  "latencia_p99_ms": 217.9855,
+  "latencia_max_ms": 241.006
+}
+
+Codigos HTTP:
+Counter({'200': 709})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-cpu-hpa50-baixa-1796413696" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-cpu-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/cpu-hpa50-baixa-1796413696
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 2/24
+cpu | hpa50 | alta
+========================================
+Cenario ja concluido. Pulando.
+
+========================================
+CENARIO 3/24
+cpu | hpa75 | baixa
+========================================
+===== CENARIO =====
+Aplicacao: cpu
+Politica: hpa75
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-cpu-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-cpu-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-cpu-hpa75-baixa-1796414052 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-cpu-hpa75-baixa-1796414052 created
+job.batch/exp-cpu-hpa75-baixa-1796414052 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "cpu-hpa75-baixa-1796414052",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 687,
+  "sucessos": 687,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 5.725,
+  "vazao_sucesso_req_s": 5.725,
+  "latencia_media_ms": 143.2851,
+  "latencia_min_ms": 115.178,
+  "latencia_p50_ms": 134.585,
+  "latencia_p95_ms": 199.9903,
+  "latencia_p99_ms": 232.3497,
+  "latencia_max_ms": 246.529
+}
+
+Codigos HTTP:
+Counter({'200': 687})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-cpu-hpa75-baixa-1796414052" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-cpu-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/cpu-hpa75-baixa-1796414052
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 4/24
+cpu | hpa75 | alta
+========================================
+===== CENARIO =====
+Aplicacao: cpu
+Politica: hpa75
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-cpu-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-cpu-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-cpu-hpa75-alta-1796414408 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-cpu-hpa75-alta-1796414408 created
+job.batch/exp-cpu-hpa75-alta-1796414408 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "cpu-hpa75-alta-1796414408",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 757,
+  "sucessos": 757,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 6.3083,
+  "vazao_sucesso_req_s": 6.3083,
+  "latencia_media_ms": 537.5826,
+  "latencia_min_ms": 115.099,
+  "latencia_p50_ms": 564.883,
+  "latencia_p95_ms": 967.9084,
+  "latencia_p99_ms": 1076.4783,
+  "latencia_max_ms": 1278.463
+}
+
+Codigos HTTP:
+Counter({'200': 757})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-cpu-hpa75-alta-1796414408" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-cpu-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/cpu-hpa75-alta-1796414408
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 5/24
+cpu | vpa-off | baixa
+========================================
+===== CENARIO =====
+Aplicacao: cpu
+Politica: vpa-off
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-cpu-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-cpu-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-cpu-vpa-off-baixa-1796414764 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-cpu-vpa-off-baixa-1796414764 created
+job.batch/exp-cpu-vpa-off-baixa-1796414764 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "cpu-vpa-off-baixa-1796414764",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 692,
+  "sucessos": 692,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 5.7667,
+  "vazao_sucesso_req_s": 5.7667,
+  "latencia_media_ms": 145.3873,
+  "latencia_min_ms": 114.401,
+  "latencia_p50_ms": 139.305,
+  "latencia_p95_ms": 205.816,
+  "latencia_p99_ms": 229.4705,
+  "latencia_max_ms": 256.97
+}
+
+Codigos HTTP:
+Counter({'200': 692})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-cpu-vpa-off-baixa-1796414764" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-cpu-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/cpu-vpa-off-baixa-1796414764
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 6/24
+cpu | vpa-off | alta
+========================================
+===== CENARIO =====
+Aplicacao: cpu
+Politica: vpa-off
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-cpu-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-cpu-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-cpu-vpa-off-alta-1796415131 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-cpu-vpa-off-alta-1796415131 created
+job.batch/exp-cpu-vpa-off-alta-1796415131 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "cpu-vpa-off-alta-1796415131",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 1035,
+  "sucessos": 1035,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 8.625,
+  "vazao_sucesso_req_s": 8.625,
+  "latencia_media_ms": 367.3911,
+  "latencia_min_ms": 117.816,
+  "latencia_p50_ms": 297.753,
+  "latencia_p95_ms": 775.2462,
+  "latencia_p99_ms": 924.2304,
+  "latencia_max_ms": 1175.182
+}
+
+Codigos HTTP:
+Counter({'200': 1035})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-cpu-vpa-off-alta-1796415131" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-cpu-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/cpu-vpa-off-alta-1796415131
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 7/24
+cpu | vpa-auto | baixa
+========================================
+===== CENARIO =====
+Aplicacao: cpu
+Politica: vpa-auto
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-cpu-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-cpu-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-cpu-vpa-auto-baixa-1796415499 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-cpu-vpa-auto-baixa-1796415499 created
+job.batch/exp-cpu-vpa-auto-baixa-1796415499 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "cpu-vpa-auto-baixa-1796415499",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 413,
+  "sucessos": 413,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 3.4417,
+  "vazao_sucesso_req_s": 3.4417,
+  "latencia_media_ms": 256.6245,
+  "latencia_min_ms": 115.658,
+  "latencia_p50_ms": 147.068,
+  "latencia_p95_ms": 1114.972,
+  "latencia_p99_ms": 1212.6648,
+  "latencia_max_ms": 1278.712
+}
+
+Codigos HTTP:
+Counter({'200': 413})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-cpu-vpa-auto-baixa-1796415499" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-cpu-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/cpu-vpa-auto-baixa-1796415499
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 8/24
+cpu | vpa-auto | alta
+========================================
+Cenario ja concluido. Pulando.
+
+========================================
+CENARIO 9/24
+memory | hpa50 | baixa
+========================================
+===== CENARIO =====
+Aplicacao: memory
+Politica: hpa50
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-hpa50-baixa-1796415867 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-hpa50-baixa-1796415867 created
+job.batch/exp-memory-hpa50-baixa-1796415867 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-hpa50-baixa-1796415867",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 104,
+  "sucessos": 104,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 0.8667,
+  "vazao_sucesso_req_s": 0.8667,
+  "latencia_media_ms": 1107.6884,
+  "latencia_min_ms": 1069.849,
+  "latencia_p50_ms": 1096.466,
+  "latencia_p95_ms": 1178.553,
+  "latencia_p99_ms": 1199.6044,
+  "latencia_max_ms": 1221.966
+}
+
+Codigos HTTP:
+Counter({'200': 104})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-hpa50-baixa-1796415867" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-memory-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-hpa50-baixa-1796415867
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 10/24
+memory | hpa50 | alta
+========================================
+===== CENARIO =====
+Aplicacao: memory
+Politica: hpa50
+Demanda: alta
+Clientes: 3
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-hpa50-alta-1796416224 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-hpa50-alta-1796416224 created
+job.batch/exp-memory-hpa50-alta-1796416224 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-hpa50-alta-1796416224",
+  "duracao_real_s": 120,
+  "clientes_observados": 3,
+  "requisicoes_total": 309,
+  "sucessos": 309,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 2.575,
+  "vazao_sucesso_req_s": 2.575,
+  "latencia_media_ms": 1115.3259,
+  "latencia_min_ms": 1064.272,
+  "latencia_p50_ms": 1100.731,
+  "latencia_p95_ms": 1180.7196,
+  "latencia_p99_ms": 1294.6836,
+  "latencia_max_ms": 1395.895
+}
+
+Codigos HTTP:
+Counter({'200': 309})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-hpa50-alta-1796416224" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-memory-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-hpa50-alta-1796416224
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 11/24
+memory | hpa75 | baixa
+========================================
+===== CENARIO =====
+Aplicacao: memory
+Politica: hpa75
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-hpa75-baixa-1796416580 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-hpa75-baixa-1796416580 created
+job.batch/exp-memory-hpa75-baixa-1796416580 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-hpa75-baixa-1796416580",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 104,
+  "sucessos": 104,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 0.8667,
+  "vazao_sucesso_req_s": 0.8667,
+  "latencia_media_ms": 1110.868,
+  "latencia_min_ms": 1075.276,
+  "latencia_p50_ms": 1102.646,
+  "latencia_p95_ms": 1166.7626,
+  "latencia_p99_ms": 1179.3492,
+  "latencia_max_ms": 1183.732
+}
+
+Codigos HTTP:
+Counter({'200': 104})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-hpa75-baixa-1796416580" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-memory-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-hpa75-baixa-1796416580
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 12/24
+memory | hpa75 | alta
+========================================
+===== CENARIO =====
+Aplicacao: memory
+Politica: hpa75
+Demanda: alta
+Clientes: 3
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-hpa75-alta-1796416937 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-hpa75-alta-1796416937 created
+job.batch/exp-memory-hpa75-alta-1796416937 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-hpa75-alta-1796416937",
+  "duracao_real_s": 120,
+  "clientes_observados": 3,
+  "requisicoes_total": 312,
+  "sucessos": 312,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 2.6,
+  "vazao_sucesso_req_s": 2.6,
+  "latencia_media_ms": 1108.5726,
+  "latencia_min_ms": 1067.416,
+  "latencia_p50_ms": 1099.7485,
+  "latencia_p95_ms": 1179.4586,
+  "latencia_p99_ms": 1206.4239,
+  "latencia_max_ms": 1215.093
+}
+
+Codigos HTTP:
+Counter({'200': 312})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-hpa75-alta-1796416937" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-memory-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-hpa75-alta-1796416937
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 13/24
+memory | vpa-off | baixa
+========================================
+===== CENARIO =====
+Aplicacao: memory
+Politica: vpa-off
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-vpa-off-baixa-1796417294 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-vpa-off-baixa-1796417294 created
+job.batch/exp-memory-vpa-off-baixa-1796417294 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-vpa-off-baixa-1796417294",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 104,
+  "sucessos": 104,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 0.8667,
+  "vazao_sucesso_req_s": 0.8667,
+  "latencia_media_ms": 1108.8057,
+  "latencia_min_ms": 1073.005,
+  "latencia_p50_ms": 1098.5245,
+  "latencia_p95_ms": 1168.7483,
+  "latencia_p99_ms": 1180.9644,
+  "latencia_max_ms": 1183.083
+}
+
+Codigos HTTP:
+Counter({'200': 104})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-vpa-off-baixa-1796417294" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-memory-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-vpa-off-baixa-1796417294
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 14/24
+memory | vpa-off | alta
+========================================
+===== CENARIO =====
+Aplicacao: memory
+Politica: vpa-off
+Demanda: alta
+Clientes: 3
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-vpa-off-alta-1796417664 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-vpa-off-alta-1796417664 created
+job.batch/exp-memory-vpa-off-alta-1796417664 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-vpa-off-alta-1796417664",
+  "duracao_real_s": 120,
+  "clientes_observados": 3,
+  "requisicoes_total": 311,
+  "sucessos": 311,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 2.5917,
+  "vazao_sucesso_req_s": 2.5917,
+  "latencia_media_ms": 1106.2816,
+  "latencia_min_ms": 1065.59,
+  "latencia_p50_ms": 1097.865,
+  "latencia_p95_ms": 1161.088,
+  "latencia_p99_ms": 1190.5704,
+  "latencia_max_ms": 1252.193
+}
+
+Codigos HTTP:
+Counter({'200': 311})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-vpa-off-alta-1796417664" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-memory-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-vpa-off-alta-1796417664
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 15/24
+memory | vpa-auto | baixa
+========================================
+===== CENARIO =====
+Aplicacao: memory
+Politica: vpa-auto
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-vpa-auto-baixa-1796418032 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-vpa-auto-baixa-1796418032 created
+job.batch/exp-memory-vpa-auto-baixa-1796418032 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-vpa-auto-baixa-1796418032",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 103,
+  "sucessos": 103,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 0.8583,
+  "vazao_sucesso_req_s": 0.8583,
+  "latencia_media_ms": 1121.2773,
+  "latencia_min_ms": 1071.428,
+  "latencia_p50_ms": 1106.415,
+  "latencia_p95_ms": 1186.0451,
+  "latencia_p99_ms": 1206.6792,
+  "latencia_max_ms": 1225.087
+}
+
+Codigos HTTP:
+Counter({'200': 103})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-vpa-auto-baixa-1796418032" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-memory-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-vpa-auto-baixa-1796418032
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 16/24
+memory | vpa-auto | alta
+========================================
+===== CENARIO =====
+Aplicacao: memory
+Politica: vpa-auto
+Demanda: alta
+Clientes: 3
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-vpa-auto-alta-1796418401 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-vpa-auto-alta-1796418401 created
+job.batch/exp-memory-vpa-auto-alta-1796418401 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-vpa-auto-alta-1796418401",
+  "duracao_real_s": 121,
+  "clientes_observados": 3,
+  "requisicoes_total": 305,
+  "sucessos": 305,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 2.5207,
+  "vazao_sucesso_req_s": 2.5207,
+  "latencia_media_ms": 1137.0055,
+  "latencia_min_ms": 1066.324,
+  "latencia_p50_ms": 1119.605,
+  "latencia_p95_ms": 1247.168,
+  "latencia_p99_ms": 1320.2063,
+  "latencia_max_ms": 1426.306
+}
+
+Codigos HTTP:
+Counter({'200': 305})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-vpa-auto-alta-1796418401" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-memory-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-vpa-auto-alta-1796418401
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 17/24
+io | hpa50 | baixa
+========================================
+===== CENARIO =====
+Aplicacao: io
+Politica: hpa50
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-io-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-io-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-hpa50-baixa-1796418769 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-hpa50-baixa-1796418769 created
+job.batch/exp-io-hpa50-baixa-1796418769 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-hpa50-baixa-1796418769",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 915,
+  "sucessos": 915,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 7.625,
+  "vazao_sucesso_req_s": 7.625,
+  "latencia_media_ms": 94.5106,
+  "latencia_min_ms": 68.367,
+  "latencia_p50_ms": 88.074,
+  "latencia_p95_ms": 146.6467,
+  "latencia_p99_ms": 164.7906,
+  "latencia_max_ms": 208.461
+}
+
+Codigos HTTP:
+Counter({'200': 915})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-hpa50-baixa-1796418769" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-io-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-hpa50-baixa-1796418769
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 18/24
+io | hpa50 | alta
+========================================
+===== CENARIO =====
+Aplicacao: io
+Politica: hpa50
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-io-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-io-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-hpa50-alta-1796419125 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-hpa50-alta-1796419125 created
+job.batch/exp-io-hpa50-alta-1796419125 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-hpa50-alta-1796419125",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 1158,
+  "sucessos": 1033,
+  "http_503": 125,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 89.2055,
+  "vazao_total_req_s": 9.65,
+  "vazao_sucesso_req_s": 8.6083,
+  "latencia_media_ms": 150.4861,
+  "latencia_min_ms": 71.768,
+  "latencia_p50_ms": 133.23,
+  "latencia_p95_ms": 249.5344,
+  "latencia_p99_ms": 296.2232,
+  "latencia_max_ms": 402.345
+}
+
+Codigos HTTP:
+Counter({'200': 1033, '503': 125})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-hpa50-alta-1796419125" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-io-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-hpa50-alta-1796419125
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 19/24
+io | hpa75 | baixa
+========================================
+===== CENARIO =====
+Aplicacao: io
+Politica: hpa75
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-io-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-io-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-hpa75-baixa-1796419481 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-hpa75-baixa-1796419481 created
+job.batch/exp-io-hpa75-baixa-1796419481 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-hpa75-baixa-1796419481",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 919,
+  "sucessos": 919,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 7.6583,
+  "vazao_sucesso_req_s": 7.6583,
+  "latencia_media_ms": 96.3046,
+  "latencia_min_ms": 67.293,
+  "latencia_p50_ms": 88.475,
+  "latencia_p95_ms": 165.5129,
+  "latencia_p99_ms": 173.9636,
+  "latencia_max_ms": 201.213
+}
+
+Codigos HTTP:
+Counter({'200': 919})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-hpa75-baixa-1796419481" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-io-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-hpa75-baixa-1796419481
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 20/24
+io | hpa75 | alta
+========================================
+===== CENARIO =====
+Aplicacao: io
+Politica: hpa75
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-io-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-io-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-hpa75-alta-1796419837 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-hpa75-alta-1796419837 created
+job.batch/exp-io-hpa75-alta-1796419837 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-hpa75-alta-1796419837",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 1099,
+  "sucessos": 960,
+  "http_503": 139,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 87.3521,
+  "vazao_total_req_s": 9.1583,
+  "vazao_sucesso_req_s": 8.0,
+  "latencia_media_ms": 157.602,
+  "latencia_min_ms": 72.98,
+  "latencia_p50_ms": 163.283,
+  "latencia_p95_ms": 281.8834,
+  "latencia_p99_ms": 298.8126,
+  "latencia_max_ms": 599.82
+}
+
+Codigos HTTP:
+Counter({'200': 960, '503': 139})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-hpa75-alta-1796419837" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-io-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-hpa75-alta-1796419837
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 21/24
+io | vpa-off | baixa
+========================================
+===== CENARIO =====
+Aplicacao: io
+Politica: vpa-off
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-vpa-off-baixa-1796420193 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-vpa-off-baixa-1796420193 created
+job.batch/exp-io-vpa-off-baixa-1796420193 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-vpa-off-baixa-1796420193",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 886,
+  "sucessos": 886,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 7.3833,
+  "vazao_sucesso_req_s": 7.3833,
+  "latencia_media_ms": 97.4478,
+  "latencia_min_ms": 67.492,
+  "latencia_p50_ms": 89.9415,
+  "latencia_p95_ms": 160.9843,
+  "latencia_p99_ms": 171.6085,
+  "latencia_max_ms": 192.497
+}
+
+Codigos HTTP:
+Counter({'200': 886})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-vpa-off-baixa-1796420193" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-io-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-vpa-off-baixa-1796420193
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 22/24
+io | vpa-off | alta
+========================================
+===== CENARIO =====
+Aplicacao: io
+Politica: vpa-off
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-vpa-off-alta-1796420560 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-vpa-off-alta-1796420560 created
+job.batch/exp-io-vpa-off-alta-1796420560 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-vpa-off-alta-1796420560",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 1143,
+  "sucessos": 1035,
+  "http_503": 108,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 90.5512,
+  "vazao_total_req_s": 9.525,
+  "vazao_sucesso_req_s": 8.625,
+  "latencia_media_ms": 154.0738,
+  "latencia_min_ms": 70.787,
+  "latencia_p50_ms": 144.417,
+  "latencia_p95_ms": 258.3572,
+  "latencia_p99_ms": 295.0456,
+  "latencia_max_ms": 317.967
+}
+
+Codigos HTTP:
+Counter({'200': 1035, '503': 108})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-vpa-off-alta-1796420560" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-io-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-vpa-off-alta-1796420560
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 23/24
+io | vpa-auto | baixa
+========================================
+===== CENARIO =====
+Aplicacao: io
+Politica: vpa-auto
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-vpa-auto-baixa-1796420927 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-vpa-auto-baixa-1796420927 created
+job.batch/exp-io-vpa-auto-baixa-1796420927 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-vpa-auto-baixa-1796420927",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 907,
+  "sucessos": 907,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 7.5583,
+  "vazao_sucesso_req_s": 7.5583,
+  "latencia_media_ms": 95.4688,
+  "latencia_min_ms": 67.884,
+  "latencia_p50_ms": 89.096,
+  "latencia_p95_ms": 156.1359,
+  "latencia_p99_ms": 167.9499,
+  "latencia_max_ms": 226.754
+}
+
+Codigos HTTP:
+Counter({'200': 907})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-vpa-auto-baixa-1796420927" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-io-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-vpa-auto-baixa-1796420927
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+========================================
+CENARIO 24/24
+io | vpa-auto | alta
+========================================
+===== CENARIO =====
+Aplicacao: io
+Politica: vpa-auto
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-vpa-auto-alta-1796421294 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-vpa-auto-alta-1796421294 created
+job.batch/exp-io-vpa-auto-alta-1796421294 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-vpa-auto-alta-1796421294",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 1119,
+  "sucessos": 1038,
+  "http_503": 81,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 92.7614,
+  "vazao_total_req_s": 9.325,
+  "vazao_sucesso_req_s": 8.65,
+  "latencia_media_ms": 154.8153,
+  "latencia_min_ms": 70.566,
+  "latencia_p50_ms": 141.855,
+  "latencia_p95_ms": 275.7706,
+  "latencia_p99_ms": 298.5059,
+  "latencia_max_ms": 564.585
+}
+
+Codigos HTTP:
+Counter({'200': 1038, '503': 81})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-vpa-auto-alta-1796421294" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-io-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-vpa-auto-alta-1796421294
+===== VERIFICACAO DO CLUSTER =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== INTERVALO ENTRE CENARIOS =====
+
+===== BATERIA CONCLUIDA =====
+Fri Dec  4 22:01:01 UTC 2026
+Todos os 24 cenarios foram executados ou recuperados.

@@ -1,0 +1,67 @@
+===== CENARIO =====
+Aplicacao: io
+Politica: vpa-off
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-io-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-vpa-off-alta-1796420560 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-vpa-off-alta-1796420560 created
+job.batch/exp-io-vpa-off-alta-1796420560 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-vpa-off-alta-1796420560",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 1143,
+  "sucessos": 1035,
+  "http_503": 108,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 90.5512,
+  "vazao_total_req_s": 9.525,
+  "vazao_sucesso_req_s": 8.625,
+  "latencia_media_ms": 154.0738,
+  "latencia_min_ms": 70.787,
+  "latencia_p50_ms": 144.417,
+  "latencia_p95_ms": 258.3572,
+  "latencia_p99_ms": 295.0456,
+  "latencia_max_ms": 317.967
+}
+
+Codigos HTTP:
+Counter({'200': 1035, '503': 108})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-vpa-off-alta-1796420560" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-io-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-vpa-off-alta-1796420560

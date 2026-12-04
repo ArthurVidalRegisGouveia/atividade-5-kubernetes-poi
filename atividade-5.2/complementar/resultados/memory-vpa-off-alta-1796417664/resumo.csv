@@ -1,0 +1,2 @@
+cenario,duracao_real_s,clientes_observados,requisicoes_total,sucessos,http_503,outras_falhas,falhas_curl,linhas_invalidas,taxa_sucesso_pct,vazao_total_req_s,vazao_sucesso_req_s,latencia_media_ms,latencia_min_ms,latencia_p50_ms,latencia_p95_ms,latencia_p99_ms,latencia_max_ms
+memory-vpa-off-alta-1796417664,120,3,311,311,0,0,0,0,100.0,2.5917,2.5917,1106.2816,1065.59,1097.865,1161.088,1190.5704,1252.193

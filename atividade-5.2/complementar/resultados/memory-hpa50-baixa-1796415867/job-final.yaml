@@ -1,0 +1,118 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  creationTimestamp: "2026-12-04T20:26:00Z"
+  generation: 1
+  labels:
+    batch.kubernetes.io/controller-uid: c84755cf-9d29-42aa-85ab-449a0efc13c4
+    batch.kubernetes.io/job-name: exp-memory-hpa50-baixa-1796415867
+    controller-uid: c84755cf-9d29-42aa-85ab-449a0efc13c4
+    job-name: exp-memory-hpa50-baixa-1796415867
+  name: exp-memory-hpa50-baixa-1796415867
+  namespace: poi-atividade5
+  resourceVersion: "705188"
+  uid: c84755cf-9d29-42aa-85ab-449a0efc13c4
+spec:
+  activeDeadlineSeconds: 210
+  backoffLimit: 0
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  selector:
+    matchLabels:
+      batch.kubernetes.io/controller-uid: c84755cf-9d29-42aa-85ab-449a0efc13c4
+  suspend: false
+  template:
+    metadata:
+      labels:
+        batch.kubernetes.io/controller-uid: c84755cf-9d29-42aa-85ab-449a0efc13c4
+        batch.kubernetes.io/job-name: exp-memory-hpa50-baixa-1796415867
+        controller-uid: c84755cf-9d29-42aa-85ab-449a0efc13c4
+        job-name: exp-memory-hpa50-baixa-1796415867
+    spec:
+      containers:
+      - command:
+        - /bin/sh
+        - -c
+        - |2
+
+          inicio=$(date +%s)
+          fim=$((inicio + DURACAO))
+
+          echo "INICIO,$inicio"
+          echo "cliente,inicio_epoch,fim_epoch,http_code,tempo_total_s,curl_exit"
+
+          cliente=1
+
+          while [ "$cliente" -le "$CLIENTES" ]; do
+              (
+                  while [ "$(date +%s)" -lt "$fim" ]; do
+                      t0=$(date +%s)
+
+                      resposta=$(curl -sS \
+                          --connect-timeout 5 \
+                          --max-time 15 \
+                          -o /dev/null \
+                          -w '%{http_code},%{time_total}' \
+                          "$URL" 2>/dev/null)
+
+                      rc=$?
+                      t1=$(date +%s)
+
+                      printf '%s,%s,%s,%s,%s\n' \
+                          "$cliente" "$t0" "$t1" "$resposta" "$rc"
+                  done
+              ) &
+
+              cliente=$((cliente + 1))
+          done
+
+          wait
+
+          echo "FIM,$(date +%s)"
+        env:
+        - name: URL
+          value: http://poi-memory:8002/memoria?tamanho_mb=64
+        - name: CLIENTES
+          value: "1"
+        - name: DURACAO
+          value: "120"
+        image: curlimages/curl:8.12.1
+        imagePullPolicy: IfNotPresent
+        name: gerador
+        resources:
+          limits:
+            cpu: 200m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 32Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Never
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  completionTime: "2026-12-04T20:28:04Z"
+  conditions:
+  - lastProbeTime: "2026-12-04T20:28:04Z"
+    lastTransitionTime: "2026-12-04T20:28:04Z"
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: "True"
+    type: SuccessCriteriaMet
+  - lastProbeTime: "2026-12-04T20:28:04Z"
+    lastTransitionTime: "2026-12-04T20:28:04Z"
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: "True"
+    type: Complete
+  ready: 0
+  startTime: "2026-12-04T20:26:00Z"
+  succeeded: 1
+  terminating: 0
+  uncountedTerminatedPods: {}

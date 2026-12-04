@@ -1,0 +1,20 @@
+{
+  "cenario": "memory-hpa75-alta-1796416937",
+  "duracao_real_s": 120,
+  "clientes_observados": 3,
+  "requisicoes_total": 312,
+  "sucessos": 312,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 2.6,
+  "vazao_sucesso_req_s": 2.6,
+  "latencia_media_ms": 1108.5726,
+  "latencia_min_ms": 1067.416,
+  "latencia_p50_ms": 1099.7485,
+  "latencia_p95_ms": 1179.4586,
+  "latencia_p99_ms": 1206.4239,
+  "latencia_max_ms": 1215.093
+}

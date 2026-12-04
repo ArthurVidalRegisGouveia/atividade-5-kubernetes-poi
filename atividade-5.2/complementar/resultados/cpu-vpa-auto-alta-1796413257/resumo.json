@@ -1,0 +1,20 @@
+{
+  "cenario": "cpu-vpa-auto-alta-1796413257",
+  "duracao_real_s": 121,
+  "clientes_observados": 4,
+  "requisicoes_total": 778,
+  "sucessos": 778,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 6.4298,
+  "vazao_sucesso_req_s": 6.4298,
+  "latencia_media_ms": 519.5307,
+  "latencia_min_ms": 117.195,
+  "latencia_p50_ms": 296.7435,
+  "latencia_p95_ms": 919.6947,
+  "latencia_p99_ms": 4620.3957,
+  "latencia_max_ms": 5772.253
+}

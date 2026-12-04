@@ -1,0 +1,313 @@
+LAST SEEN   TYPE      REASON                         OBJECT                                        MESSAGE
+60m         Normal    SuccessfulCreate               replicaset/poi-cpu-8f54d9b7c                  Created pod: poi-cpu-8f54d9b7c-mnql5
+17m         Normal    ScalingReplicaSet              deployment/poi-cpu                            (combined from similar events): Scaled down replica set poi-cpu-7f744f7c49 from 2 to 1
+60m         Normal    ScalingReplicaSet              deployment/poi-cpu                            Scaled up replica set poi-cpu-8f54d9b7c from 1 to 2
+60m         Normal    Scheduled                      pod/poi-cpu-8f54d9b7c-mnql5                   Successfully assigned poi-atividade5/poi-cpu-8f54d9b7c-mnql5 to minikube
+60m         Normal    Scheduled                      pod/poi-cpu-656b46644-59shh                   Successfully assigned poi-atividade5/poi-cpu-656b46644-59shh to minikube
+60m         Normal    SuccessfulCreate               replicaset/poi-cpu-656b46644                  Created pod: poi-cpu-656b46644-59shh
+60m         Normal    Created                        pod/poi-cpu-656b46644-59shh                   Container created
+60m         Normal    Started                        pod/poi-cpu-656b46644-59shh                   Container started
+60m         Normal    Pulled                         pod/poi-cpu-656b46644-59shh                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+60m         Normal    Pulled                         pod/poi-cpu-8f54d9b7c-mnql5                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+60m         Normal    Started                        pod/poi-cpu-8f54d9b7c-mnql5                   Container started
+60m         Normal    Created                        pod/poi-cpu-8f54d9b7c-mnql5                   Container created
+60m         Normal    SuccessfulCreate               replicaset/poi-cpu-656b46644                  Created pod: poi-cpu-656b46644-zjgf9
+60m         Normal    Scheduled                      pod/poi-cpu-656b46644-zjgf9                   Successfully assigned poi-atividade5/poi-cpu-656b46644-zjgf9 to minikube
+60m         Normal    SuccessfulDelete               replicaset/poi-cpu-8f54d9b7c                  Deleted pod: poi-cpu-8f54d9b7c-mnql5
+60m         Normal    Killing                        pod/poi-cpu-8f54d9b7c-mnql5                   Stopping container cpu
+60m         Normal    Started                        pod/poi-cpu-656b46644-zjgf9                   Container started
+60m         Normal    Created                        pod/poi-cpu-656b46644-zjgf9                   Container created
+60m         Normal    Pulled                         pod/poi-cpu-656b46644-zjgf9                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+60m         Normal    Killing                        pod/poi-cpu-8f54d9b7c-29nqp                   Stopping container cpu
+60m         Normal    SuccessfulDelete               replicaset/poi-cpu-8f54d9b7c                  Deleted pod: poi-cpu-8f54d9b7c-29nqp
+58m         Normal    Scheduled                      pod/exp-cpu-vpa-auto-alta-1796413257-h6wgv    Successfully assigned poi-atividade5/exp-cpu-vpa-auto-alta-1796413257-h6wgv to minikube
+58m         Normal    Pulled                         pod/exp-cpu-vpa-auto-alta-1796413257-h6wgv    Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+58m         Normal    Created                        pod/exp-cpu-vpa-auto-alta-1796413257-h6wgv    Container created
+58m         Normal    SuccessfulCreate               job/exp-cpu-vpa-auto-alta-1796413257          Created pod: exp-cpu-vpa-auto-alta-1796413257-h6wgv
+58m         Normal    Started                        pod/exp-cpu-vpa-auto-alta-1796413257-h6wgv    Container started
+57m         Normal    ResizeStarted                  pod/poi-cpu-656b46644-59shh                   Pod resize started: {"containers":[{"name":"cpu","resources":{"limits":{"cpu":"200m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"250Mi"}}}],"generation":2}
+57m         Normal    InPlaceResizedByVPA            pod/poi-cpu-656b46644-59shh                   Pod was resized in place by VPA Updater.
+57m         Normal    ResizeCompleted                pod/poi-cpu-656b46644-59shh                   Pod resize completed: {"containers":[{"name":"cpu","resources":{"limits":{"cpu":"200m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"250Mi"}}}],"generation":2}
+57m         Warning   Unhealthy                      pod/poi-cpu-656b46644-59shh                   Readiness probe failed: Get "http://10.244.0.47:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+56m         Normal    Completed                      job/exp-cpu-vpa-auto-alta-1796413257          Job completed
+56m         Normal    InPlaceResizedByVPA            pod/poi-cpu-656b46644-zjgf9                   Pod was resized in place by VPA Updater.
+56m         Normal    ResizeStarted                  pod/poi-cpu-656b46644-zjgf9                   Pod resize started: {"containers":[{"name":"cpu","resources":{"limits":{"cpu":"200m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"250Mi"}}}],"generation":2}
+56m         Normal    ResizeCompleted                pod/poi-cpu-656b46644-zjgf9                   Pod resize completed: {"containers":[{"name":"cpu","resources":{"limits":{"cpu":"200m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"250Mi"}}}],"generation":2}
+55m         Normal    SuccessfulDelete               replicaset/poi-cpu-656b46644                  Deleted pod: poi-cpu-656b46644-59shh
+55m         Normal    Pulled                         pod/poi-cpu-cfc5f4b8f-r6rfk                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+55m         Normal    Killing                        pod/poi-cpu-656b46644-59shh                   Stopping container cpu
+55m         Normal    Scheduled                      pod/poi-cpu-cfc5f4b8f-r6rfk                   Successfully assigned poi-atividade5/poi-cpu-cfc5f4b8f-r6rfk to minikube
+55m         Normal    Created                        pod/poi-cpu-cfc5f4b8f-r6rfk                   Container created
+55m         Normal    SuccessfulCreate               replicaset/poi-cpu-cfc5f4b8f                  Created pod: poi-cpu-cfc5f4b8f-r6rfk
+55m         Normal    Started                        pod/poi-cpu-cfc5f4b8f-r6rfk                   Container started
+54m         Normal    Killing                        pod/poi-cpu-656b46644-zjgf9                   Stopping container cpu
+54m         Normal    SuccessfulDelete               replicaset/poi-cpu-656b46644                  Deleted pod: poi-cpu-656b46644-zjgf9
+53m         Normal    Scheduled                      pod/poi-cpu-df8d556dc-g5mkn                   Successfully assigned poi-atividade5/poi-cpu-df8d556dc-g5mkn to minikube
+53m         Normal    SuccessfulCreate               replicaset/poi-cpu-df8d556dc                  Created pod: poi-cpu-df8d556dc-g5mkn
+53m         Normal    Pulled                         pod/poi-cpu-df8d556dc-g5mkn                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+53m         Normal    Started                        pod/poi-cpu-df8d556dc-g5mkn                   Container started
+53m         Normal    Created                        pod/poi-cpu-df8d556dc-g5mkn                   Container created
+53m         Normal    Killing                        pod/poi-cpu-cfc5f4b8f-r6rfk                   Stopping container cpu
+53m         Normal    SuccessfulDelete               replicaset/poi-cpu-cfc5f4b8f                  Deleted pod: poi-cpu-cfc5f4b8f-r6rfk
+51m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/poi-cpu-hpa           failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+51m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/poi-cpu-hpa           invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+51m         Normal    SuccessfulCreate               job/exp-cpu-hpa50-baixa-1796413696            Created pod: exp-cpu-hpa50-baixa-1796413696-lc7rf
+51m         Normal    Scheduled                      pod/exp-cpu-hpa50-baixa-1796413696-lc7rf      Successfully assigned poi-atividade5/exp-cpu-hpa50-baixa-1796413696-lc7rf to minikube
+51m         Normal    Pulled                         pod/exp-cpu-hpa50-baixa-1796413696-lc7rf      Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+51m         Normal    Created                        pod/exp-cpu-hpa50-baixa-1796413696-lc7rf      Container created
+51m         Normal    Started                        pod/exp-cpu-hpa50-baixa-1796413696-lc7rf      Container started
+50m         Normal    Scheduled                      pod/poi-cpu-df8d556dc-w7w5h                   Successfully assigned poi-atividade5/poi-cpu-df8d556dc-w7w5h to minikube
+50m         Normal    Pulled                         pod/poi-cpu-df8d556dc-w7w5h                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+50m         Normal    Created                        pod/poi-cpu-df8d556dc-w7w5h                   Container created
+50m         Normal    SuccessfulRescale              horizontalpodautoscaler/poi-cpu-hpa           New size: 2; reason: cpu resource utilization (percentage of request) above target
+50m         Normal    SuccessfulCreate               replicaset/poi-cpu-df8d556dc                  Created pod: poi-cpu-df8d556dc-w7w5h
+50m         Normal    Started                        pod/poi-cpu-df8d556dc-w7w5h                   Container started
+49m         Normal    Completed                      job/exp-cpu-hpa50-baixa-1796413696            Job completed
+48m         Normal    Scheduled                      pod/poi-cpu-6c566bdb99-25rj5                  Successfully assigned poi-atividade5/poi-cpu-6c566bdb99-25rj5 to minikube
+48m         Normal    Killing                        pod/poi-cpu-df8d556dc-w7w5h                   Stopping container cpu
+48m         Normal    SuccessfulDelete               replicaset/poi-cpu-df8d556dc                  Deleted pod: poi-cpu-df8d556dc-w7w5h
+48m         Normal    SuccessfulCreate               replicaset/poi-cpu-6c566bdb99                 Created pod: poi-cpu-6c566bdb99-25rj5
+48m         Normal    Started                        pod/poi-cpu-6c566bdb99-25rj5                  Container started
+48m         Normal    Created                        pod/poi-cpu-6c566bdb99-25rj5                  Container created
+48m         Normal    Pulled                         pod/poi-cpu-6c566bdb99-25rj5                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+47m         Normal    SuccessfulDelete               replicaset/poi-cpu-df8d556dc                  Deleted pod: poi-cpu-df8d556dc-g5mkn
+47m         Normal    Killing                        pod/poi-cpu-df8d556dc-g5mkn                   Stopping container cpu
+47m         Normal    SuccessfulCreate               replicaset/poi-cpu-5db46c95bd                 Created pod: poi-cpu-5db46c95bd-lzcmv
+47m         Normal    Started                        pod/poi-cpu-5db46c95bd-lzcmv                  Container started
+47m         Normal    Created                        pod/poi-cpu-5db46c95bd-lzcmv                  Container created
+47m         Normal    Pulled                         pod/poi-cpu-5db46c95bd-lzcmv                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+47m         Normal    Scheduled                      pod/poi-cpu-5db46c95bd-lzcmv                  Successfully assigned poi-atividade5/poi-cpu-5db46c95bd-lzcmv to minikube
+47m         Normal    SuccessfulDelete               replicaset/poi-cpu-6c566bdb99                 Deleted pod: poi-cpu-6c566bdb99-25rj5
+47m         Normal    Killing                        pod/poi-cpu-6c566bdb99-25rj5                  Stopping container cpu
+45m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/poi-cpu-hpa           invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+45m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/poi-cpu-hpa           failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+45m         Normal    SuccessfulCreate               job/exp-cpu-hpa75-baixa-1796414052            Created pod: exp-cpu-hpa75-baixa-1796414052-cgp9c
+45m         Normal    Scheduled                      pod/exp-cpu-hpa75-baixa-1796414052-cgp9c      Successfully assigned poi-atividade5/exp-cpu-hpa75-baixa-1796414052-cgp9c to minikube
+45m         Normal    Pulled                         pod/exp-cpu-hpa75-baixa-1796414052-cgp9c      Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+45m         Normal    Created                        pod/exp-cpu-hpa75-baixa-1796414052-cgp9c      Container created
+45m         Normal    Started                        pod/exp-cpu-hpa75-baixa-1796414052-cgp9c      Container started
+44m         Normal    Scheduled                      pod/poi-cpu-5db46c95bd-mw4wb                  Successfully assigned poi-atividade5/poi-cpu-5db46c95bd-mw4wb to minikube
+44m         Normal    SuccessfulRescale              horizontalpodautoscaler/poi-cpu-hpa           New size: 2; reason: cpu resource utilization (percentage of request) above target
+44m         Normal    Pulled                         pod/poi-cpu-5db46c95bd-mw4wb                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+44m         Normal    SuccessfulCreate               replicaset/poi-cpu-5db46c95bd                 Created pod: poi-cpu-5db46c95bd-mw4wb
+44m         Normal    Created                        pod/poi-cpu-5db46c95bd-mw4wb                  Container created
+44m         Normal    Started                        pod/poi-cpu-5db46c95bd-mw4wb                  Container started
+43m         Normal    Completed                      job/exp-cpu-hpa75-baixa-1796414052            Job completed
+42m         Normal    Scheduled                      pod/poi-cpu-79cbdc4ddb-dmdhb                  Successfully assigned poi-atividade5/poi-cpu-79cbdc4ddb-dmdhb to minikube
+42m         Normal    SuccessfulCreate               replicaset/poi-cpu-79cbdc4ddb                 Created pod: poi-cpu-79cbdc4ddb-dmdhb
+42m         Normal    Killing                        pod/poi-cpu-5db46c95bd-mw4wb                  Stopping container cpu
+42m         Normal    SuccessfulDelete               replicaset/poi-cpu-5db46c95bd                 Deleted pod: poi-cpu-5db46c95bd-mw4wb
+42m         Normal    Created                        pod/poi-cpu-79cbdc4ddb-dmdhb                  Container created
+42m         Normal    Started                        pod/poi-cpu-79cbdc4ddb-dmdhb                  Container started
+42m         Normal    Pulled                         pod/poi-cpu-79cbdc4ddb-dmdhb                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+41m         Normal    SuccessfulDelete               replicaset/poi-cpu-5db46c95bd                 Deleted pod: poi-cpu-5db46c95bd-lzcmv
+41m         Normal    Killing                        pod/poi-cpu-5db46c95bd-lzcmv                  Stopping container cpu
+41m         Normal    SuccessfulCreate               replicaset/poi-cpu-84786df76d                 Created pod: poi-cpu-84786df76d-q4mtj
+41m         Normal    Scheduled                      pod/poi-cpu-84786df76d-q4mtj                  Successfully assigned poi-atividade5/poi-cpu-84786df76d-q4mtj to minikube
+41m         Normal    Pulled                         pod/poi-cpu-84786df76d-q4mtj                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+41m         Normal    Created                        pod/poi-cpu-84786df76d-q4mtj                  Container created
+41m         Normal    Started                        pod/poi-cpu-84786df76d-q4mtj                  Container started
+41m         Normal    SuccessfulDelete               replicaset/poi-cpu-79cbdc4ddb                 Deleted pod: poi-cpu-79cbdc4ddb-dmdhb
+41m         Normal    Killing                        pod/poi-cpu-79cbdc4ddb-dmdhb                  Stopping container cpu
+39m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/poi-cpu-hpa           invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+39m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/poi-cpu-hpa           failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+39m         Normal    SuccessfulCreate               job/exp-cpu-hpa75-alta-1796414408             Created pod: exp-cpu-hpa75-alta-1796414408-f72pj
+39m         Normal    Scheduled                      pod/exp-cpu-hpa75-alta-1796414408-f72pj       Successfully assigned poi-atividade5/exp-cpu-hpa75-alta-1796414408-f72pj to minikube
+39m         Normal    Started                        pod/exp-cpu-hpa75-alta-1796414408-f72pj       Container started
+39m         Normal    Created                        pod/exp-cpu-hpa75-alta-1796414408-f72pj       Container created
+39m         Normal    Pulled                         pod/exp-cpu-hpa75-alta-1796414408-f72pj       Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+38m         Normal    Started                        pod/poi-cpu-84786df76d-586bv                  Container started
+38m         Normal    SuccessfulCreate               replicaset/poi-cpu-84786df76d                 Created pod: poi-cpu-84786df76d-586bv
+38m         Normal    SuccessfulRescale              horizontalpodautoscaler/poi-cpu-hpa           New size: 2; reason: cpu resource utilization (percentage of request) above target
+38m         Normal    Scheduled                      pod/poi-cpu-84786df76d-586bv                  Successfully assigned poi-atividade5/poi-cpu-84786df76d-586bv to minikube
+38m         Normal    Created                        pod/poi-cpu-84786df76d-586bv                  Container created
+38m         Normal    Pulled                         pod/poi-cpu-84786df76d-586bv                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+37m         Normal    Completed                      job/exp-cpu-hpa75-alta-1796414408             Job completed
+36m         Normal    SuccessfulDelete               replicaset/poi-cpu-84786df76d                 Deleted pod: poi-cpu-84786df76d-586bv
+36m         Normal    Killing                        pod/poi-cpu-84786df76d-586bv                  Stopping container cpu
+36m         Normal    SuccessfulCreate               replicaset/poi-cpu-7478f989d9                 Created pod: poi-cpu-7478f989d9-ccplh
+36m         Normal    Scheduled                      pod/poi-cpu-7478f989d9-ccplh                  Successfully assigned poi-atividade5/poi-cpu-7478f989d9-ccplh to minikube
+36m         Normal    Started                        pod/poi-cpu-7478f989d9-ccplh                  Container started
+36m         Normal    Pulled                         pod/poi-cpu-7478f989d9-ccplh                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+36m         Normal    Created                        pod/poi-cpu-7478f989d9-ccplh                  Container created
+36m         Normal    SuccessfulDelete               replicaset/poi-cpu-84786df76d                 Deleted pod: poi-cpu-84786df76d-q4mtj
+36m         Normal    Killing                        pod/poi-cpu-84786df76d-q4mtj                  Stopping container cpu
+35m         Normal    Scheduled                      pod/poi-cpu-7478f989d9-fxgm2                  Successfully assigned poi-atividade5/poi-cpu-7478f989d9-fxgm2 to minikube
+35m         Normal    SuccessfulCreate               replicaset/poi-cpu-7478f989d9                 Created pod: poi-cpu-7478f989d9-fxgm2
+35m         Normal    Scheduled                      pod/poi-cpu-bc4f99d78-5l7q6                   Successfully assigned poi-atividade5/poi-cpu-bc4f99d78-5l7q6 to minikube
+35m         Normal    SuccessfulCreate               replicaset/poi-cpu-bc4f99d78                  Created pod: poi-cpu-bc4f99d78-5l7q6
+35m         Normal    Pulled                         pod/poi-cpu-7478f989d9-fxgm2                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+35m         Normal    Created                        pod/poi-cpu-7478f989d9-fxgm2                  Container created
+35m         Normal    Started                        pod/poi-cpu-7478f989d9-fxgm2                  Container started
+35m         Normal    Pulled                         pod/poi-cpu-bc4f99d78-5l7q6                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+35m         Normal    Created                        pod/poi-cpu-bc4f99d78-5l7q6                   Container created
+35m         Normal    Started                        pod/poi-cpu-bc4f99d78-5l7q6                   Container started
+35m         Normal    SuccessfulDelete               replicaset/poi-cpu-7478f989d9                 Deleted pod: poi-cpu-7478f989d9-fxgm2
+35m         Normal    Scheduled                      pod/poi-cpu-bc4f99d78-n7j8k                   Successfully assigned poi-atividade5/poi-cpu-bc4f99d78-n7j8k to minikube
+35m         Normal    Killing                        pod/poi-cpu-7478f989d9-fxgm2                  Stopping container cpu
+35m         Normal    SuccessfulCreate               replicaset/poi-cpu-bc4f99d78                  Created pod: poi-cpu-bc4f99d78-n7j8k
+35m         Normal    Started                        pod/poi-cpu-bc4f99d78-n7j8k                   Container started
+35m         Normal    Created                        pod/poi-cpu-bc4f99d78-n7j8k                   Container created
+35m         Normal    Pulled                         pod/poi-cpu-bc4f99d78-n7j8k                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+35m         Normal    SuccessfulDelete               replicaset/poi-cpu-7478f989d9                 Deleted pod: poi-cpu-7478f989d9-ccplh
+35m         Normal    Killing                        pod/poi-cpu-7478f989d9-ccplh                  Stopping container cpu
+33m         Normal    SuccessfulCreate               job/exp-cpu-vpa-off-baixa-1796414764          Created pod: exp-cpu-vpa-off-baixa-1796414764-nmpqf
+33m         Normal    Scheduled                      pod/exp-cpu-vpa-off-baixa-1796414764-nmpqf    Successfully assigned poi-atividade5/exp-cpu-vpa-off-baixa-1796414764-nmpqf to minikube
+33m         Normal    Pulled                         pod/exp-cpu-vpa-off-baixa-1796414764-nmpqf    Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+33m         Normal    Started                        pod/exp-cpu-vpa-off-baixa-1796414764-nmpqf    Container started
+33m         Normal    Created                        pod/exp-cpu-vpa-off-baixa-1796414764-nmpqf    Container created
+31m         Normal    Completed                      job/exp-cpu-vpa-off-baixa-1796414764          Job completed
+30m         Normal    Scheduled                      pod/poi-cpu-69b5bb9dc9-pkvbd                  Successfully assigned poi-atividade5/poi-cpu-69b5bb9dc9-pkvbd to minikube
+30m         Normal    SuccessfulDelete               replicaset/poi-cpu-bc4f99d78                  Deleted pod: poi-cpu-bc4f99d78-n7j8k
+30m         Normal    SuccessfulCreate               replicaset/poi-cpu-69b5bb9dc9                 Created pod: poi-cpu-69b5bb9dc9-pkvbd
+30m         Normal    Killing                        pod/poi-cpu-bc4f99d78-n7j8k                   Stopping container cpu
+30m         Normal    Started                        pod/poi-cpu-69b5bb9dc9-pkvbd                  Container started
+30m         Normal    Created                        pod/poi-cpu-69b5bb9dc9-pkvbd                  Container created
+30m         Normal    Pulled                         pod/poi-cpu-69b5bb9dc9-pkvbd                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+29m         Normal    SuccessfulDelete               replicaset/poi-cpu-bc4f99d78                  Deleted pod: poi-cpu-bc4f99d78-5l7q6
+29m         Normal    Killing                        pod/poi-cpu-bc4f99d78-5l7q6                   Stopping container cpu
+29m         Normal    SuccessfulCreate               replicaset/poi-cpu-69b5bb9dc9                 Created pod: poi-cpu-69b5bb9dc9-rgwlw
+29m         Normal    SuccessfulCreate               replicaset/poi-cpu-b95fc46b7                  Created pod: poi-cpu-b95fc46b7-qtrr6
+29m         Normal    Scheduled                      pod/poi-cpu-b95fc46b7-qtrr6                   Successfully assigned poi-atividade5/poi-cpu-b95fc46b7-qtrr6 to minikube
+29m         Normal    Scheduled                      pod/poi-cpu-69b5bb9dc9-rgwlw                  Successfully assigned poi-atividade5/poi-cpu-69b5bb9dc9-rgwlw to minikube
+29m         Normal    Started                        pod/poi-cpu-b95fc46b7-qtrr6                   Container started
+29m         Normal    Pulled                         pod/poi-cpu-69b5bb9dc9-rgwlw                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+29m         Normal    Created                        pod/poi-cpu-69b5bb9dc9-rgwlw                  Container created
+29m         Normal    Started                        pod/poi-cpu-69b5bb9dc9-rgwlw                  Container started
+29m         Normal    Pulled                         pod/poi-cpu-b95fc46b7-qtrr6                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+29m         Normal    Created                        pod/poi-cpu-b95fc46b7-qtrr6                   Container created
+29m         Normal    Scheduled                      pod/poi-cpu-b95fc46b7-l5jr7                   Successfully assigned poi-atividade5/poi-cpu-b95fc46b7-l5jr7 to minikube
+29m         Normal    Pulled                         pod/poi-cpu-b95fc46b7-l5jr7                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+29m         Normal    Created                        pod/poi-cpu-b95fc46b7-l5jr7                   Container created
+29m         Normal    SuccessfulCreate               replicaset/poi-cpu-b95fc46b7                  Created pod: poi-cpu-b95fc46b7-l5jr7
+29m         Normal    Killing                        pod/poi-cpu-69b5bb9dc9-rgwlw                  Stopping container cpu
+29m         Normal    SuccessfulDelete               replicaset/poi-cpu-69b5bb9dc9                 Deleted pod: poi-cpu-69b5bb9dc9-rgwlw
+29m         Normal    Started                        pod/poi-cpu-b95fc46b7-l5jr7                   Container started
+28m         Normal    Killing                        pod/poi-cpu-69b5bb9dc9-pkvbd                  Stopping container cpu
+28m         Normal    SuccessfulDelete               replicaset/poi-cpu-69b5bb9dc9                 Deleted pod: poi-cpu-69b5bb9dc9-pkvbd
+27m         Normal    SuccessfulCreate               job/exp-cpu-vpa-off-alta-1796415131           Created pod: exp-cpu-vpa-off-alta-1796415131-v9vqh
+27m         Normal    Scheduled                      pod/exp-cpu-vpa-off-alta-1796415131-v9vqh     Successfully assigned poi-atividade5/exp-cpu-vpa-off-alta-1796415131-v9vqh to minikube
+27m         Normal    Started                        pod/exp-cpu-vpa-off-alta-1796415131-v9vqh     Container started
+27m         Normal    Created                        pod/exp-cpu-vpa-off-alta-1796415131-v9vqh     Container created
+27m         Normal    Pulled                         pod/exp-cpu-vpa-off-alta-1796415131-v9vqh     Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+25m         Normal    Completed                      job/exp-cpu-vpa-off-alta-1796415131           Job completed
+23m         Normal    SuccessfulDelete               replicaset/poi-cpu-b95fc46b7                  Deleted pod: poi-cpu-b95fc46b7-l5jr7
+23m         Normal    Killing                        pod/poi-cpu-b95fc46b7-l5jr7                   Stopping container cpu
+23m         Normal    SuccessfulCreate               replicaset/poi-cpu-7f57fccd58                 Created pod: poi-cpu-7f57fccd58-kld6z
+23m         Normal    Scheduled                      pod/poi-cpu-7f57fccd58-kld6z                  Successfully assigned poi-atividade5/poi-cpu-7f57fccd58-kld6z to minikube
+23m         Normal    Pulled                         pod/poi-cpu-7f57fccd58-kld6z                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+23m         Normal    Created                        pod/poi-cpu-7f57fccd58-kld6z                  Container created
+23m         Normal    Started                        pod/poi-cpu-7f57fccd58-kld6z                  Container started
+23m         Normal    SuccessfulDelete               replicaset/poi-cpu-b95fc46b7                  Deleted pod: poi-cpu-b95fc46b7-qtrr6
+23m         Normal    Killing                        pod/poi-cpu-b95fc46b7-qtrr6                   Stopping container cpu
+23m         Normal    Scheduled                      pod/poi-cpu-7f57fccd58-slp9n                  Successfully assigned poi-atividade5/poi-cpu-7f57fccd58-slp9n to minikube
+23m         Normal    SuccessfulCreate               replicaset/poi-cpu-7f744f7c49                 Created pod: poi-cpu-7f744f7c49-4nv6h
+23m         Normal    Scheduled                      pod/poi-cpu-7f744f7c49-4nv6h                  Successfully assigned poi-atividade5/poi-cpu-7f744f7c49-4nv6h to minikube
+23m         Normal    SuccessfulCreate               replicaset/poi-cpu-7f57fccd58                 Created pod: poi-cpu-7f57fccd58-slp9n
+23m         Normal    Pulled                         pod/poi-cpu-7f744f7c49-4nv6h                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+23m         Normal    Created                        pod/poi-cpu-7f744f7c49-4nv6h                  Container created
+23m         Normal    Pulled                         pod/poi-cpu-7f57fccd58-slp9n                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+23m         Normal    Created                        pod/poi-cpu-7f57fccd58-slp9n                  Container created
+23m         Normal    Started                        pod/poi-cpu-7f57fccd58-slp9n                  Container started
+23m         Normal    Started                        pod/poi-cpu-7f744f7c49-4nv6h                  Container started
+23m         Normal    Killing                        pod/poi-cpu-7f57fccd58-slp9n                  Stopping container cpu
+23m         Normal    Pulled                         pod/poi-cpu-7f744f7c49-rgxv2                  Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+23m         Normal    Scheduled                      pod/poi-cpu-7f744f7c49-rgxv2                  Successfully assigned poi-atividade5/poi-cpu-7f744f7c49-rgxv2 to minikube
+23m         Normal    SuccessfulDelete               replicaset/poi-cpu-7f57fccd58                 Deleted pod: poi-cpu-7f57fccd58-slp9n
+23m         Normal    Created                        pod/poi-cpu-7f744f7c49-rgxv2                  Container created
+23m         Normal    SuccessfulCreate               replicaset/poi-cpu-7f744f7c49                 Created pod: poi-cpu-7f744f7c49-rgxv2
+23m         Normal    Started                        pod/poi-cpu-7f744f7c49-rgxv2                  Container started
+22m         Normal    SuccessfulDelete               replicaset/poi-cpu-7f57fccd58                 Deleted pod: poi-cpu-7f57fccd58-kld6z
+22m         Normal    Killing                        pod/poi-cpu-7f57fccd58-kld6z                  Stopping container cpu
+21m         Normal    Scheduled                      pod/exp-cpu-vpa-auto-baixa-1796415499-5r974   Successfully assigned poi-atividade5/exp-cpu-vpa-auto-baixa-1796415499-5r974 to minikube
+21m         Normal    SuccessfulCreate               job/exp-cpu-vpa-auto-baixa-1796415499         Created pod: exp-cpu-vpa-auto-baixa-1796415499-5r974
+21m         Normal    Created                        pod/exp-cpu-vpa-auto-baixa-1796415499-5r974   Container created
+21m         Normal    Pulled                         pod/exp-cpu-vpa-auto-baixa-1796415499-5r974   Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+21m         Normal    Started                        pod/exp-cpu-vpa-auto-baixa-1796415499-5r974   Container started
+20m         Normal    ResizeStarted                  pod/poi-cpu-7f744f7c49-rgxv2                  Pod resize started: {"containers":[{"name":"cpu","resources":{"limits":{"cpu":"200m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"250Mi"}}}],"generation":2}
+20m         Normal    InPlaceResizedByVPA            pod/poi-cpu-7f744f7c49-rgxv2                  Pod was resized in place by VPA Updater.
+20m         Normal    ResizeCompleted                pod/poi-cpu-7f744f7c49-rgxv2                  Pod resize completed: {"containers":[{"name":"cpu","resources":{"limits":{"cpu":"200m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"250Mi"}}}],"generation":2}
+19m         Normal    ResizeStarted                  pod/poi-cpu-7f744f7c49-4nv6h                  Pod resize started: {"containers":[{"name":"cpu","resources":{"limits":{"cpu":"200m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"250Mi"}}}],"generation":2}
+19m         Normal    InPlaceResizedByVPA            pod/poi-cpu-7f744f7c49-4nv6h                  Pod was resized in place by VPA Updater.
+19m         Normal    ResizeCompleted                pod/poi-cpu-7f744f7c49-4nv6h                  Pod resize completed: {"containers":[{"name":"cpu","resources":{"limits":{"cpu":"200m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"250Mi"}}}],"generation":2}
+19m         Normal    Completed                      job/exp-cpu-vpa-auto-baixa-1796415499         Job completed
+17m         Normal    SuccessfulCreate               replicaset/poi-cpu-7d9f4c6c7                  Created pod: poi-cpu-7d9f4c6c7-62nd6
+17m         Normal    SuccessfulDelete               replicaset/poi-cpu-7f744f7c49                 Deleted pod: poi-cpu-7f744f7c49-rgxv2
+17m         Normal    Killing                        pod/poi-cpu-7f744f7c49-rgxv2                  Stopping container cpu
+17m         Normal    Scheduled                      pod/poi-cpu-7d9f4c6c7-62nd6                   Successfully assigned poi-atividade5/poi-cpu-7d9f4c6c7-62nd6 to minikube
+17m         Normal    Started                        pod/poi-cpu-7d9f4c6c7-62nd6                   Container started
+17m         Normal    Created                        pod/poi-cpu-7d9f4c6c7-62nd6                   Container created
+17m         Normal    Pulled                         pod/poi-cpu-7d9f4c6c7-62nd6                   Container image "arthuurvidaal/poi-cpu:atividade4" already present on machine and can be accessed by the pod
+17m         Normal    SuccessfulDelete               replicaset/poi-cpu-7f744f7c49                 Deleted pod: poi-cpu-7f744f7c49-4nv6h
+17m         Normal    Killing                        pod/poi-cpu-7f744f7c49-4nv6h                  Stopping container cpu
+17m         Normal    ScalingReplicaSet              deployment/poi-memory                         Scaled up replica set poi-memory-786d78d8cc from 0 to 1
+17m         Normal    SuccessfulCreate               replicaset/poi-memory-786d78d8cc              Created pod: poi-memory-786d78d8cc-xsq4d
+17m         Normal    Scheduled                      pod/poi-memory-786d78d8cc-xsq4d               Successfully assigned poi-atividade5/poi-memory-786d78d8cc-xsq4d to minikube
+17m         Normal    Started                        pod/poi-memory-786d78d8cc-xsq4d               Container started
+17m         Normal    Created                        pod/poi-memory-786d78d8cc-xsq4d               Container created
+17m         Normal    Pulled                         pod/poi-memory-786d78d8cc-xsq4d               Container image "arthuurvidaal/poi-memory:atividade4" already present on machine and can be accessed by the pod
+16m         Normal    SuccessfulDelete               replicaset/poi-memory-5fdffc7f99              Deleted pod: poi-memory-5fdffc7f99-ljr2d
+16m         Normal    ScalingReplicaSet              deployment/poi-memory                         Scaled down replica set poi-memory-5fdffc7f99 from 1 to 0
+16m         Normal    Killing                        pod/poi-memory-5fdffc7f99-ljr2d               Stopping container memory
+15m         Normal    SuccessfulCreate               job/exp-memory-hpa50-baixa-1796415867         Created pod: exp-memory-hpa50-baixa-1796415867-nc9ql
+15m         Normal    Scheduled                      pod/exp-memory-hpa50-baixa-1796415867-nc9ql   Successfully assigned poi-atividade5/exp-memory-hpa50-baixa-1796415867-nc9ql to minikube
+15m         Normal    Started                        pod/exp-memory-hpa50-baixa-1796415867-nc9ql   Container started
+15m         Normal    Pulled                         pod/exp-memory-hpa50-baixa-1796415867-nc9ql   Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+15m         Normal    Created                        pod/exp-memory-hpa50-baixa-1796415867-nc9ql   Container created
+13m         Normal    Completed                      job/exp-memory-hpa50-baixa-1796415867         Job completed
+11m         Normal    SuccessfulCreate               replicaset/poi-memory-655b5d885d              Created pod: poi-memory-655b5d885d-j99j6
+11m         Normal    ScalingReplicaSet              deployment/poi-memory                         Scaled up replica set poi-memory-655b5d885d from 0 to 1
+11m         Normal    Scheduled                      pod/poi-memory-655b5d885d-j99j6               Successfully assigned poi-atividade5/poi-memory-655b5d885d-j99j6 to minikube
+11m         Normal    Pulled                         pod/poi-memory-655b5d885d-j99j6               Container image "arthuurvidaal/poi-memory:atividade4" already present on machine and can be accessed by the pod
+11m         Normal    Started                        pod/poi-memory-655b5d885d-j99j6               Container started
+11m         Normal    Created                        pod/poi-memory-655b5d885d-j99j6               Container created
+11m         Normal    Killing                        pod/poi-memory-786d78d8cc-xsq4d               Stopping container memory
+11m         Normal    SuccessfulDelete               replicaset/poi-memory-786d78d8cc              Deleted pod: poi-memory-786d78d8cc-xsq4d
+11m         Normal    ScalingReplicaSet              deployment/poi-memory                         Scaled down replica set poi-memory-786d78d8cc from 1 to 0
+11m         Normal    SuccessfulCreate               replicaset/poi-memory-57877487cf              Created pod: poi-memory-57877487cf-dhjfg
+11m         Normal    ScalingReplicaSet              deployment/poi-memory                         Scaled up replica set poi-memory-57877487cf from 0 to 1
+11m         Normal    Scheduled                      pod/poi-memory-57877487cf-dhjfg               Successfully assigned poi-atividade5/poi-memory-57877487cf-dhjfg to minikube
+11m         Normal    Pulled                         pod/poi-memory-57877487cf-dhjfg               Container image "arthuurvidaal/poi-memory:atividade4" already present on machine and can be accessed by the pod
+11m         Normal    Created                        pod/poi-memory-57877487cf-dhjfg               Container created
+11m         Normal    Started                        pod/poi-memory-57877487cf-dhjfg               Container started
+10m         Normal    SuccessfulDelete               replicaset/poi-memory-655b5d885d              Deleted pod: poi-memory-655b5d885d-j99j6
+10m         Normal    Killing                        pod/poi-memory-655b5d885d-j99j6               Stopping container memory
+10m         Normal    ScalingReplicaSet              deployment/poi-memory                         Scaled down replica set poi-memory-655b5d885d from 1 to 0
+9m36s       Normal    Scheduled                      pod/exp-memory-hpa50-alta-1796416224-2xbqx    Successfully assigned poi-atividade5/exp-memory-hpa50-alta-1796416224-2xbqx to minikube
+9m36s       Normal    SuccessfulCreate               job/exp-memory-hpa50-alta-1796416224          Created pod: exp-memory-hpa50-alta-1796416224-2xbqx
+9m35s       Normal    Started                        pod/exp-memory-hpa50-alta-1796416224-2xbqx    Container started
+9m35s       Normal    Created                        pod/exp-memory-hpa50-alta-1796416224-2xbqx    Container created
+9m35s       Normal    Pulled                         pod/exp-memory-hpa50-alta-1796416224-2xbqx    Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+8m42s       Normal    SuccessfulRescale              horizontalpodautoscaler/poi-memory-hpa        New size: 2; reason: memory resource utilization (percentage of request) above target
+8m42s       Normal    SuccessfulCreate               replicaset/poi-memory-57877487cf              Created pod: poi-memory-57877487cf-vbqcl
+8m42s       Normal    Scheduled                      pod/poi-memory-57877487cf-vbqcl               Successfully assigned poi-atividade5/poi-memory-57877487cf-vbqcl to minikube
+8m42s       Normal    ScalingReplicaSet              deployment/poi-memory                         Scaled up replica set poi-memory-57877487cf from 1 to 2
+8m41s       Normal    Started                        pod/poi-memory-57877487cf-vbqcl               Container started
+8m41s       Normal    Pulled                         pod/poi-memory-57877487cf-vbqcl               Container image "arthuurvidaal/poi-memory:atividade4" already present on machine and can be accessed by the pod
+8m41s       Normal    Created                        pod/poi-memory-57877487cf-vbqcl               Container created
+7m33s       Normal    Completed                      job/exp-memory-hpa50-alta-1796416224          Job completed
+5m55s       Normal    SuccessfulDelete               replicaset/poi-memory-57877487cf              Deleted pod: poi-memory-57877487cf-vbqcl
+5m55s       Normal    ScalingReplicaSet              deployment/poi-memory                         Scaled up replica set poi-memory-6586678cc9 from 0 to 1
+5m55s       Normal    Scheduled                      pod/poi-memory-6586678cc9-jzmlk               Successfully assigned poi-atividade5/poi-memory-6586678cc9-jzmlk to minikube
+5m55s       Normal    ScalingReplicaSet              deployment/poi-memory                         Scaled down replica set poi-memory-57877487cf from 2 to 1
+5m55s       Normal    Killing                        pod/poi-memory-57877487cf-vbqcl               Stopping container memory
+5m55s       Normal    SuccessfulCreate               replicaset/poi-memory-6586678cc9              Created pod: poi-memory-6586678cc9-jzmlk
+5m54s       Normal    Created                        pod/poi-memory-6586678cc9-jzmlk               Container created
+5m54s       Normal    Started                        pod/poi-memory-6586678cc9-jzmlk               Container started
+5m54s       Normal    Pulled                         pod/poi-memory-6586678cc9-jzmlk               Container image "arthuurvidaal/poi-memory:atividade4" already present on machine and can be accessed by the pod
+5m44s       Normal    SuccessfulDelete               replicaset/poi-memory-57877487cf              Deleted pod: poi-memory-57877487cf-dhjfg
+5m1s        Normal    ScalingReplicaSet              deployment/poi-memory                         (combined from similar events): Scaled down replica set poi-memory-6586678cc9 from 1 to 0
+5m44s       Normal    Killing                        pod/poi-memory-57877487cf-dhjfg               Stopping container memory
+5m13s       Normal    Scheduled                      pod/poi-memory-5f9bd4fcc7-ktj8l               Successfully assigned poi-atividade5/poi-memory-5f9bd4fcc7-ktj8l to minikube
+5m13s       Normal    SuccessfulCreate               replicaset/poi-memory-5f9bd4fcc7              Created pod: poi-memory-5f9bd4fcc7-ktj8l
+5m12s       Normal    Pulled                         pod/poi-memory-5f9bd4fcc7-ktj8l               Container image "arthuurvidaal/poi-memory:atividade4" already present on machine and can be accessed by the pod
+5m12s       Normal    Created                        pod/poi-memory-5f9bd4fcc7-ktj8l               Container created
+5m12s       Normal    Started                        pod/poi-memory-5f9bd4fcc7-ktj8l               Container started
+5m1s        Normal    Killing                        pod/poi-memory-6586678cc9-jzmlk               Stopping container memory
+5m1s        Normal    SuccessfulDelete               replicaset/poi-memory-6586678cc9              Deleted pod: poi-memory-6586678cc9-jzmlk
+3m40s       Normal    SuccessfulCreate               job/exp-memory-hpa75-baixa-1796416580         Created pod: exp-memory-hpa75-baixa-1796416580-8c46z
+3m40s       Normal    Scheduled                      pod/exp-memory-hpa75-baixa-1796416580-8c46z   Successfully assigned poi-atividade5/exp-memory-hpa75-baixa-1796416580-8c46z to minikube
+3m39s       Normal    Created                        pod/exp-memory-hpa75-baixa-1796416580-8c46z   Container created
+3m39s       Normal    Started                        pod/exp-memory-hpa75-baixa-1796416580-8c46z   Container started
+3m39s       Normal    Pulled                         pod/exp-memory-hpa75-baixa-1796416580-8c46z   Container image "curlimages/curl:8.12.1" already present on machine and can be accessed by the pod
+96s         Normal    Completed                      job/exp-memory-hpa75-baixa-1796416580         Job completed

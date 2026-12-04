@@ -1,0 +1,6 @@
+aplicacao=memory
+politica=hpa50
+demanda=alta
+clientes=3
+duracao_nominal=120
+replicas_iniciais=1

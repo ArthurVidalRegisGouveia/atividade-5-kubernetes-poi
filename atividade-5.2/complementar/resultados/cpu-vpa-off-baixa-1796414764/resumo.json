@@ -1,0 +1,20 @@
+{
+  "cenario": "cpu-vpa-off-baixa-1796414764",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 692,
+  "sucessos": 692,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 5.7667,
+  "vazao_sucesso_req_s": 5.7667,
+  "latencia_media_ms": 145.3873,
+  "latencia_min_ms": 114.401,
+  "latencia_p50_ms": 139.305,
+  "latencia_p95_ms": 205.816,
+  "latencia_p99_ms": 229.4705,
+  "latencia_max_ms": 256.97
+}

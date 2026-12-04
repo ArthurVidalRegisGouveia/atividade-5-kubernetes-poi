@@ -1,0 +1,25 @@
+2026-12-04T21:14:02.727912+00:00 | poi-io | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T21:14:12.728534+00:00 | poi-io | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T21:14:22.728582+00:00 | poi-io | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T21:14:32.728822+00:00 | poi-io | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T21:14:42.729303+00:00 | poi-io | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T21:14:52.729920+00:00 | poi-io | replicas=1/2 | pods=2 | hpa=108 | vpa_cpu=
+2026-12-04T21:15:02.729931+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=108 | vpa_cpu=
+2026-12-04T21:15:12.730131+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=108 | vpa_cpu=
+2026-12-04T21:15:22.730563+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=108 | vpa_cpu=
+2026-12-04T21:15:32.731074+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=108 | vpa_cpu=
+2026-12-04T21:15:42.731106+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=108 | vpa_cpu=
+2026-12-04T21:15:52.731283+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=189 | vpa_cpu=
+2026-12-04T21:16:02.731447+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=189 | vpa_cpu=
+2026-12-04T21:16:12.731818+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=189 | vpa_cpu=
+2026-12-04T21:16:22.731986+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=189 | vpa_cpu=
+2026-12-04T21:16:32.732134+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=189 | vpa_cpu=
+2026-12-04T21:16:42.732305+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=189 | vpa_cpu=
+2026-12-04T21:16:52.732500+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=131 | vpa_cpu=
+2026-12-04T21:17:02.732737+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=131 | vpa_cpu=
+2026-12-04T21:17:12.733250+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=131 | vpa_cpu=
+2026-12-04T21:17:22.733352+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=131 | vpa_cpu=
+2026-12-04T21:17:32.733490+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=131 | vpa_cpu=
+2026-12-04T21:17:42.733669+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=131 | vpa_cpu=
+2026-12-04T21:17:52.733813+00:00 | poi-io | replicas=2/2 | pods=2 | hpa=4 | vpa_cpu=
+Monitoramento concluido.

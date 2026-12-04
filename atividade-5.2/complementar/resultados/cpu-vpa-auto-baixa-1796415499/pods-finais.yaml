@@ -1,0 +1,379 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2026-12-04T20:18:19Z"
+      vpaInPlaceUpdated: "true"
+    creationTimestamp: "2026-12-04T20:18:19Z"
+    generateName: poi-cpu-7f744f7c49-
+    generation: 2
+    labels:
+      app: poi-cpu
+      pod-template-hash: 7f744f7c49
+    name: poi-cpu-7f744f7c49-4nv6h
+    namespace: poi-atividade5
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: poi-cpu-7f744f7c49
+      uid: b93938d2-e6fb-4ff7-aa49-14678c2c047a
+    resourceVersion: "704685"
+    uid: c35dd1ef-f535-43f1-b21b-26c78010db88
+  spec:
+    containers:
+    - env:
+      - name: CPU_LIMITE_MAX
+        value: "1000000"
+      image: arthuurvidaal/poi-cpu:atividade4
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /health
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 15
+        periodSeconds: 20
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: cpu
+      ports:
+      - containerPort: 8001
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /health
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 500Mi
+        requests:
+          cpu: 100m
+          memory: 250Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-cw6g8
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: minikube
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-cw6g8
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 100m
+      memory: 250Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:20Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:19Z"
+      observedGeneration: 2
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:30Z"
+      observedGeneration: 2
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:30Z"
+      observedGeneration: 2
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:19Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 250Mi
+      containerID: containerd://b49eb185c4120c76e95757aa2962caf74ecf6cf3d648a7b89eacd23a400dad84
+      image: docker.io/arthuurvidaal/poi-cpu:atividade4
+      imageID: docker.io/arthuurvidaal/poi-cpu@sha256:97120243280ce46f2bb251fe6f0bc00c0e4c68818db09ce9b6d5c34aa635b7d5
+      lastState: {}
+      name: cpu
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 500Mi
+        requests:
+          cpu: 100m
+          memory: 250Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-04T20:18:20Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-cw6g8
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 192.168.49.2
+    hostIPs:
+    - ip: 192.168.49.2
+    observedGeneration: 2
+    phase: Running
+    podIP: 10.244.0.74
+    podIPs:
+    - ip: 10.244.0.74
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 200m
+        memory: 500Mi
+      requests:
+        cpu: 79m
+        memory: 250Mi
+    startTime: "2026-12-04T20:18:19Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2026-12-04T20:18:19Z"
+      vpaInPlaceUpdated: "true"
+    creationTimestamp: "2026-12-04T20:18:31Z"
+    generateName: poi-cpu-7f744f7c49-
+    generation: 2
+    labels:
+      app: poi-cpu
+      pod-template-hash: 7f744f7c49
+    name: poi-cpu-7f744f7c49-rgxv2
+    namespace: poi-atividade5
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: poi-cpu-7f744f7c49
+      uid: b93938d2-e6fb-4ff7-aa49-14678c2c047a
+    resourceVersion: "704616"
+    uid: 83f367ef-530a-4578-abfb-dd44767f18c3
+  spec:
+    containers:
+    - env:
+      - name: CPU_LIMITE_MAX
+        value: "1000000"
+      image: arthuurvidaal/poi-cpu:atividade4
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /health
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 15
+        periodSeconds: 20
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: cpu
+      ports:
+      - containerPort: 8001
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /health
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 500Mi
+        requests:
+          cpu: 100m
+          memory: 250Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-c46sx
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: minikube
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-c46sx
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 100m
+      memory: 250Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:31Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:31Z"
+      observedGeneration: 2
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:42Z"
+      observedGeneration: 2
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:42Z"
+      observedGeneration: 2
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T20:18:31Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 250Mi
+      containerID: containerd://30f26973bbeb8d9fdfa4fd2f5cbfd835e6e2d5c552177730b27e064cf0513a18
+      image: docker.io/arthuurvidaal/poi-cpu:atividade4
+      imageID: docker.io/arthuurvidaal/poi-cpu@sha256:97120243280ce46f2bb251fe6f0bc00c0e4c68818db09ce9b6d5c34aa635b7d5
+      lastState: {}
+      name: cpu
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 500Mi
+        requests:
+          cpu: 100m
+          memory: 250Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-04T20:18:31Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-c46sx
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 192.168.49.2
+    hostIPs:
+    - ip: 192.168.49.2
+    observedGeneration: 2
+    phase: Running
+    podIP: 10.244.0.75
+    podIPs:
+    - ip: 10.244.0.75
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 200m
+        memory: 500Mi
+      requests:
+        cpu: 79m
+        memory: 250Mi
+    startTime: "2026-12-04T20:18:31Z"
+kind: List
+metadata:
+  resourceVersion: ""

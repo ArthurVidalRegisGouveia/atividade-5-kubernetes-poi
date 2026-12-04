@@ -1,0 +1,68 @@
+===== CENARIO =====
+Aplicacao: cpu
+Politica: vpa-auto
+Demanda: baixa
+Clientes: 1
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-cpu-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-cpu-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-cpu-vpa-auto-baixa-1796415499 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-cpu-vpa-auto-baixa-1796415499 created
+job.batch/exp-cpu-vpa-auto-baixa-1796415499 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "cpu-vpa-auto-baixa-1796415499",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 413,
+  "sucessos": 413,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 3.4417,
+  "vazao_sucesso_req_s": 3.4417,
+  "latencia_media_ms": 256.6245,
+  "latencia_min_ms": 115.658,
+  "latencia_p50_ms": 147.068,
+  "latencia_p95_ms": 1114.972,
+  "latencia_p99_ms": 1212.6648,
+  "latencia_max_ms": 1278.712
+}
+
+Codigos HTTP:
+Counter({'200': 413})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-cpu-vpa-auto-baixa-1796415499" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-cpu-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/cpu-vpa-auto-baixa-1796415499

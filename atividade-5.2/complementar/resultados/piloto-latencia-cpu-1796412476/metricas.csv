@@ -1,0 +1,8 @@
+data_utc,tempo_s,pod,cpu_utilizada,memoria_utilizada,cpu_request,memoria_request,cpu_limit,memoria_limit,replicas_prontas,replicas_desejadas,hpa_atual,hpa_meta,vpa_cpu,vpa_memoria,reinicios
+2026-12-04T19:27:59.889319+00:00,0.0,poi-cpu-56f859499d-h7nf8,3417443n,34152Ki,500m,256Mi,1,512Mi,1,1,,,,,0
+2026-12-04T19:28:09.889535+00:00,10.0,poi-cpu-56f859499d-h7nf8,3417443n,34152Ki,500m,256Mi,1,512Mi,1,1,,,,,0
+2026-12-04T19:28:19.889814+00:00,20.0,poi-cpu-56f859499d-h7nf8,3417443n,34152Ki,500m,256Mi,1,512Mi,1,1,,,,,0
+2026-12-04T19:28:29.890351+00:00,30.0,poi-cpu-56f859499d-h7nf8,3417443n,34152Ki,500m,256Mi,1,512Mi,1,1,,,,,0
+2026-12-04T19:28:39.890543+00:00,40.0,poi-cpu-56f859499d-h7nf8,3417443n,34152Ki,500m,256Mi,1,512Mi,1,1,,,,,0
+2026-12-04T19:28:49.890692+00:00,50.0,poi-cpu-56f859499d-h7nf8,356075768n,34232Ki,500m,256Mi,1,512Mi,1,1,,,,,0
+2026-12-04T19:28:59.890891+00:00,60.0,poi-cpu-56f859499d-h7nf8,356075768n,34232Ki,500m,256Mi,1,512Mi,1,1,,,,,0

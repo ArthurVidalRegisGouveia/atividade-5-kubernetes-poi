@@ -1,0 +1,20 @@
+{
+  "cenario": "memory-vpa-auto-alta-1796418401",
+  "duracao_real_s": 121,
+  "clientes_observados": 3,
+  "requisicoes_total": 305,
+  "sucessos": 305,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 2.5207,
+  "vazao_sucesso_req_s": 2.5207,
+  "latencia_media_ms": 1137.0055,
+  "latencia_min_ms": 1066.324,
+  "latencia_p50_ms": 1119.605,
+  "latencia_p95_ms": 1247.168,
+  "latencia_p99_ms": 1320.2063,
+  "latencia_max_ms": 1426.306
+}

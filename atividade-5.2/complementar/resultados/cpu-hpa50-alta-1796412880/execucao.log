@@ -1,0 +1,63 @@
+===== CENARIO =====
+Aplicacao: cpu
+Politica: hpa50
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-cpu-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-cpu-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-cpu-hpa50-alta-1796412880 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-cpu-hpa50-alta-1796412880 created
+job.batch/exp-cpu-hpa50-alta-1796412880 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "cpu-hpa50-alta-1796412880",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 851,
+  "sucessos": 851,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 7.0917,
+  "vazao_sucesso_req_s": 7.0917,
+  "latencia_media_ms": 465.6954,
+  "latencia_min_ms": 122.378,
+  "latencia_p50_ms": 442.036,
+  "latencia_p95_ms": 884.3335,
+  "latencia_p99_ms": 1008.561,
+  "latencia_max_ms": 1095.488
+}
+
+Codigos HTTP:
+Counter({'200': 851})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-cpu-hpa50-alta-1796412880" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-cpu-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/cpu-hpa50-alta-1796412880

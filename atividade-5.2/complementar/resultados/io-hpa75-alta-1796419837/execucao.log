@@ -1,0 +1,62 @@
+===== CENARIO =====
+Aplicacao: io
+Politica: hpa75
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-io-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-io-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-io-hpa75-alta-1796419837 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-io-hpa75-alta-1796419837 created
+job.batch/exp-io-hpa75-alta-1796419837 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "io-hpa75-alta-1796419837",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 1099,
+  "sucessos": 960,
+  "http_503": 139,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 87.3521,
+  "vazao_total_req_s": 9.1583,
+  "vazao_sucesso_req_s": 8.0,
+  "latencia_media_ms": 157.602,
+  "latencia_min_ms": 72.98,
+  "latencia_p50_ms": 163.283,
+  "latencia_p95_ms": 281.8834,
+  "latencia_p99_ms": 298.8126,
+  "latencia_max_ms": 599.82
+}
+
+Codigos HTTP:
+Counter({'200': 960, '503': 139})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-io-hpa75-alta-1796419837" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-io-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-io scaled
+deployment.apps/poi-io restarted
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-io" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-io" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/io-hpa75-alta-1796419837

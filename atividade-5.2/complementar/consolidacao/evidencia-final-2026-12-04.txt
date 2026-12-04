@@ -1,0 +1,27 @@
+===== DATA UTC =====
+Fri Dec  4 22:06:55 UTC 2026
+===== NODES =====
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   8d    v1.37.0
+===== DEPLOYMENTS =====
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+poi-cpu      1/1     1            1           8d
+poi-io       1/1     1            1           8d
+poi-memory   1/1     1            1           8d
+===== AUTOSCALERS =====
+No resources found in poi-atividade5 namespace.
+===== SERVICOS =====
+active
+active
+active
+active
+===== ACESSO PUBLICO =====
+PORTA 18001
+{"status":"ok"}
+HTTP 200
+PORTA 18002
+{"status":"ok"}
+HTTP 200
+PORTA 18003
+{"status":"ok"}
+HTTP 200

@@ -1,0 +1,20 @@
+{
+  "cenario": "io-vpa-auto-alta-1796421294",
+  "duracao_real_s": 120,
+  "clientes_observados": 4,
+  "requisicoes_total": 1119,
+  "sucessos": 1038,
+  "http_503": 81,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 92.7614,
+  "vazao_total_req_s": 9.325,
+  "vazao_sucesso_req_s": 8.65,
+  "latencia_media_ms": 154.8153,
+  "latencia_min_ms": 70.566,
+  "latencia_p50_ms": 141.855,
+  "latencia_p95_ms": 275.7706,
+  "latencia_p99_ms": 298.5059,
+  "latencia_max_ms": 564.585
+}

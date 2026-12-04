@@ -1,0 +1,62 @@
+===== CENARIO =====
+Aplicacao: memory
+Politica: hpa50
+Demanda: alta
+Clientes: 3
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created (server dry run)
+horizontalpodautoscaler.autoscaling/poi-memory-hpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-hpa50-alta-1796416224 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-hpa50-alta-1796416224 created
+job.batch/exp-memory-hpa50-alta-1796416224 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-hpa50-alta-1796416224",
+  "duracao_real_s": 120,
+  "clientes_observados": 3,
+  "requisicoes_total": 309,
+  "sucessos": 309,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 2.575,
+  "vazao_sucesso_req_s": 2.575,
+  "latencia_media_ms": 1115.3259,
+  "latencia_min_ms": 1064.272,
+  "latencia_p50_ms": 1100.731,
+  "latencia_p95_ms": 1180.7196,
+  "latencia_p99_ms": 1294.6836,
+  "latencia_max_ms": 1395.895
+}
+
+Codigos HTTP:
+Counter({'200': 309})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-hpa50-alta-1796416224" deleted from poi-atividade5 namespace
+horizontalpodautoscaler.autoscaling "poi-memory-hpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-hpa50-alta-1796416224

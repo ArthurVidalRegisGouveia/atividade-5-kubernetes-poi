@@ -1,0 +1,67 @@
+===== CENARIO =====
+Aplicacao: memory
+Politica: vpa-auto
+Demanda: alta
+Clientes: 3
+Duracao: 120
+Replicas iniciais: 2
+===== PREPARACAO =====
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+===== ESTABILIZACAO INICIAL =====
+===== APLICACAO DA POLITICA =====
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created (server dry run)
+verticalpodautoscaler.autoscaling.k8s.io/poi-memory-vpa created
+===== GERACAO DA CARGA =====
+job.batch/exp-memory-vpa-auto-alta-1796418401 created (server dry run)
+===== MONITORAMENTO =====
+===== INICIO DA CARGA =====
+job.batch/exp-memory-vpa-auto-alta-1796418401 created
+job.batch/exp-memory-vpa-auto-alta-1796418401 condition met
+===== ANALISE DAS REQUISICOES =====
+{
+  "cenario": "memory-vpa-auto-alta-1796418401",
+  "duracao_real_s": 121,
+  "clientes_observados": 3,
+  "requisicoes_total": 305,
+  "sucessos": 305,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 2.5207,
+  "vazao_sucesso_req_s": 2.5207,
+  "latencia_media_ms": 1137.0055,
+  "latencia_min_ms": 1066.324,
+  "latencia_p50_ms": 1119.605,
+  "latencia_p95_ms": 1247.168,
+  "latencia_p99_ms": 1320.2063,
+  "latencia_max_ms": 1426.306
+}
+
+Codigos HTTP:
+Counter({'200': 305})
+Validacao das requisicoes: OK
+===== AGUARDANDO MONITORAMENTO =====
+===== EVIDENCIAS FINAIS =====
+===== CENARIO CONCLUIDO =====
+===== RESTAURACAO =====
+job.batch "exp-memory-vpa-auto-alta-1796418401" deleted from poi-atividade5 namespace
+verticalpodautoscaler.autoscaling.k8s.io "poi-memory-vpa" deleted from poi-atividade5 namespace
+deployment.apps/poi-memory scaled
+deployment.apps/poi-memory restarted
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-memory" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-memory" successfully rolled out
+Codigo final: 0
+Resultados: /home/ubuntu/atividade-5.2/complementar/resultados/memory-vpa-auto-alta-1796418401

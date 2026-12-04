@@ -1,0 +1,407 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2026-12-04T21:54:55Z"
+      vpaInPlaceUpdated: "true"
+    creationTimestamp: "2026-12-04T21:55:06Z"
+    generateName: poi-io-86cb94b4b8-
+    generation: 2
+    labels:
+      app: poi-io
+      pod-template-hash: 86cb94b4b8
+    name: poi-io-86cb94b4b8-25jjx
+    namespace: poi-atividade5
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: poi-io-86cb94b4b8
+      uid: bed3d052-fc46-4ad2-85b9-4f4c659d6b0c
+    resourceVersion: "713391"
+    uid: 3c1d461e-645e-4487-8fba-0a1da692205b
+  spec:
+    containers:
+    - env:
+      - name: IO_DIRETORIO_TEMP
+        value: /dados/io-temporarios
+      - name: IO_FSYNC
+        value: "1"
+      - name: IO_TAMANHO_MAX_MB
+        value: "32"
+      - name: IO_OPERACOES_MAX
+        value: "5"
+      - name: IO_MAX_SIMULTANEAS
+        value: "2"
+      image: arthuurvidaal/poi-io:atividade4
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /health
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 15
+        periodSeconds: 20
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: io
+      ports:
+      - containerPort: 8003
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /health
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 500m
+          memory: 1000Mi
+        requests:
+          cpu: 50m
+          memory: 250Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /dados/io-temporarios
+        name: dados-temporarios
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-9ztt7
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: minikube
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - emptyDir: {}
+      name: dados-temporarios
+    - name: kube-api-access-9ztt7
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 50m
+      memory: 250Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:55:07Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:55:06Z"
+      observedGeneration: 2
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:55:17Z"
+      observedGeneration: 2
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:55:17Z"
+      observedGeneration: 2
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:55:06Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 250Mi
+      containerID: containerd://2c2c86f866b66d5f7bec0d35d3ec674a517bb0a56d3ffb84ffcd711c4d0b1ccc
+      image: docker.io/arthuurvidaal/poi-io:atividade4
+      imageID: docker.io/arthuurvidaal/poi-io@sha256:071c45e4e1812c9824245eccab5c63b9850b57009dc8bb74c0b0edbbf975e8c0
+      lastState: {}
+      name: io
+      ready: true
+      resources:
+        limits:
+          cpu: 500m
+          memory: 1000Mi
+        requests:
+          cpu: 50m
+          memory: 250Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-04T21:55:07Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /dados/io-temporarios
+        name: dados-temporarios
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-9ztt7
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 192.168.49.2
+    hostIPs:
+    - ip: 192.168.49.2
+    observedGeneration: 2
+    phase: Running
+    podIP: 10.244.0.145
+    podIPs:
+    - ip: 10.244.0.145
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 500m
+        memory: 1000Mi
+      requests:
+        cpu: 28m
+        memory: 250Mi
+    startTime: "2026-12-04T21:55:06Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2026-12-04T21:54:55Z"
+      vpaInPlaceUpdated: "true"
+    creationTimestamp: "2026-12-04T21:54:55Z"
+    generateName: poi-io-86cb94b4b8-
+    generation: 2
+    labels:
+      app: poi-io
+      pod-template-hash: 86cb94b4b8
+    name: poi-io-86cb94b4b8-vr54x
+    namespace: poi-atividade5
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: poi-io-86cb94b4b8
+      uid: bed3d052-fc46-4ad2-85b9-4f4c659d6b0c
+    resourceVersion: "713466"
+    uid: b4db9d56-d7e5-43b1-90fb-f4d99bec3f78
+  spec:
+    containers:
+    - env:
+      - name: IO_DIRETORIO_TEMP
+        value: /dados/io-temporarios
+      - name: IO_FSYNC
+        value: "1"
+      - name: IO_TAMANHO_MAX_MB
+        value: "32"
+      - name: IO_OPERACOES_MAX
+        value: "5"
+      - name: IO_MAX_SIMULTANEAS
+        value: "2"
+      image: arthuurvidaal/poi-io:atividade4
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /health
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 15
+        periodSeconds: 20
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: io
+      ports:
+      - containerPort: 8003
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /health
+          port: http
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 500m
+          memory: 1000Mi
+        requests:
+          cpu: 50m
+          memory: 250Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /dados/io-temporarios
+        name: dados-temporarios
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-wqz6h
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: minikube
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - emptyDir: {}
+      name: dados-temporarios
+    - name: kube-api-access-wqz6h
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 50m
+      memory: 250Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:54:56Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:54:55Z"
+      observedGeneration: 2
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:55:06Z"
+      observedGeneration: 2
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:55:06Z"
+      observedGeneration: 2
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-04T21:54:55Z"
+      observedGeneration: 2
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 250Mi
+      containerID: containerd://65be577bff03b2babd49fef590815fd6721fddd0113174c0385b7655f3b44c39
+      image: docker.io/arthuurvidaal/poi-io:atividade4
+      imageID: docker.io/arthuurvidaal/poi-io@sha256:071c45e4e1812c9824245eccab5c63b9850b57009dc8bb74c0b0edbbf975e8c0
+      lastState: {}
+      name: io
+      ready: true
+      resources:
+        limits:
+          cpu: 500m
+          memory: 1000Mi
+        requests:
+          cpu: 50m
+          memory: 250Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-04T21:54:56Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /dados/io-temporarios
+        name: dados-temporarios
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-wqz6h
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 192.168.49.2
+    hostIPs:
+    - ip: 192.168.49.2
+    observedGeneration: 2
+    phase: Running
+    podIP: 10.244.0.144
+    podIPs:
+    - ip: 10.244.0.144
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 500m
+        memory: 1000Mi
+      requests:
+        cpu: 28m
+        memory: 250Mi
+    startTime: "2026-12-04T21:54:55Z"
+kind: List
+metadata:
+  resourceVersion: ""

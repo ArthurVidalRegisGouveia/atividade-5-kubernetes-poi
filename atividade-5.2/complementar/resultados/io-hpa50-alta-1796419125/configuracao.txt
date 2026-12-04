@@ -1,0 +1,6 @@
+aplicacao=io
+politica=hpa50
+demanda=alta
+clientes=4
+duracao_nominal=120
+replicas_iniciais=1

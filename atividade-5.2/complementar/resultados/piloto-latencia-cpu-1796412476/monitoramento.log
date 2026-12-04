@@ -1,0 +1,8 @@
+2026-12-04T19:27:59.889319+00:00 | poi-cpu | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T19:28:09.889535+00:00 | poi-cpu | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T19:28:19.889814+00:00 | poi-cpu | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T19:28:29.890351+00:00 | poi-cpu | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T19:28:39.890543+00:00 | poi-cpu | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T19:28:49.890692+00:00 | poi-cpu | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+2026-12-04T19:28:59.890891+00:00 | poi-cpu | replicas=1/1 | pods=1 | hpa= | vpa_cpu=
+Monitoramento concluido.

@@ -1,0 +1,25 @@
+2026-12-04T21:01:56.949916+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=
+2026-12-04T21:02:06.950083+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:02:16.950208+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:02:26.950479+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:02:36.950576+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:02:46.950768+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:02:56.951257+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:03:06.951536+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:03:16.951623+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:03:26.951865+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:03:36.951995+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:03:46.952371+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:03:56.952852+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:04:06.952910+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:04:16.953044+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:04:26.953232+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:04:36.953349+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:04:46.953624+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:04:56.953925+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:05:06.954070+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:05:16.954193+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:05:26.954373+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:05:36.954590+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+2026-12-04T21:05:46.954705+00:00 | poi-memory | replicas=2/2 | pods=2 | hpa= | vpa_cpu=50m
+Monitoramento concluido.

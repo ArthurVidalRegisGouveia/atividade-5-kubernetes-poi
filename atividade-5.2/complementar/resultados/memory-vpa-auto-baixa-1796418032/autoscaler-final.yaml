@@ -1,0 +1,52 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"name":"poi-memory-vpa","namespace":"poi-atividade5"},"spec":{"resourcePolicy":{"containerPolicies":[{"containerName":"memory","controlledResources":["cpu","memory"],"maxAllowed":{"cpu":"1","memory":"512Mi"},"minAllowed":{"cpu":"50m","memory":"64Mi"}}]},"targetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"poi-memory"},"updatePolicy":{"updateMode":"InPlaceOrRecreate"}}}
+  creationTimestamp: "2026-12-04T21:01:56Z"
+  generation: 1
+  name: poi-memory-vpa
+  namespace: poi-atividade5
+  resourceVersion: "708479"
+  uid: 380a1a2a-3a9c-4882-ace4-c6f0b7113c5e
+spec:
+  resourcePolicy:
+    containerPolicies:
+    - containerName: memory
+      controlledResources:
+      - cpu
+      - memory
+      maxAllowed:
+        cpu: "1"
+        memory: 512Mi
+      minAllowed:
+        cpu: 50m
+        memory: 64Mi
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: poi-memory
+  updatePolicy:
+    updateMode: InPlaceOrRecreate
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-04T21:02:06Z"
+    status: "True"
+    type: RecommendationProvided
+  observedGeneration: 1
+  recommendation:
+    containerRecommendations:
+    - containerName: memory
+      lowerBound:
+        cpu: 50m
+        memory: 250Mi
+      target:
+        cpu: 50m
+        memory: "297164212"
+      uncappedTarget:
+        cpu: 25m
+        memory: "297164212"
+      upperBound:
+        cpu: 50m
+        memory: "342847780"

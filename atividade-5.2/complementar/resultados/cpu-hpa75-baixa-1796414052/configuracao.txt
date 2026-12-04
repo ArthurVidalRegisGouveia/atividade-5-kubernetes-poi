@@ -1,0 +1,6 @@
+aplicacao=cpu
+politica=hpa75
+demanda=baixa
+clientes=1
+duracao_nominal=120
+replicas_iniciais=1

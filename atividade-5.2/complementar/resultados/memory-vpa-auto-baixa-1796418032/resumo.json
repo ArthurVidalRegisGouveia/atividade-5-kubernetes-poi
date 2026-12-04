@@ -1,0 +1,20 @@
+{
+  "cenario": "memory-vpa-auto-baixa-1796418032",
+  "duracao_real_s": 120,
+  "clientes_observados": 1,
+  "requisicoes_total": 103,
+  "sucessos": 103,
+  "http_503": 0,
+  "outras_falhas": 0,
+  "falhas_curl": 0,
+  "linhas_invalidas": 0,
+  "taxa_sucesso_pct": 100.0,
+  "vazao_total_req_s": 0.8583,
+  "vazao_sucesso_req_s": 0.8583,
+  "latencia_media_ms": 1121.2773,
+  "latencia_min_ms": 1071.428,
+  "latencia_p50_ms": 1106.415,
+  "latencia_p95_ms": 1186.0451,
+  "latencia_p99_ms": 1206.6792,
+  "latencia_max_ms": 1225.087
+}

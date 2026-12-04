@@ -1,0 +1,15 @@
+===== CENARIO =====
+Aplicacao: cpu
+Politica: hpa50
+Demanda: alta
+Clientes: 4
+Duracao: 120
+Replicas iniciais: 1
+===== PREPARACAO =====
+deployment.apps/poi-cpu scaled
+deployment.apps/poi-cpu restarted
+Waiting for deployment "poi-cpu" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "poi-cpu" rollout to finish: 1 old replicas are pending termination...
+deployment "poi-cpu" successfully rolled out
+===== ESTABILIZACAO INICIAL =====

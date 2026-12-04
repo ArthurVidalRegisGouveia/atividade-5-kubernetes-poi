@@ -1,0 +1,6 @@
+aplicacao=io
+politica=vpa-auto
+demanda=baixa
+clientes=1
+duracao_nominal=120
+replicas_iniciais=2
