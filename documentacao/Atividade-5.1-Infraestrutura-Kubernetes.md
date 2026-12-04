@@ -1,9 +1,9 @@
 # Atividade 5.1 — Infraestrutura Kubernetes
 
 **Grupo:** 23  
-**Alunos:** Arthur Vidal Regis Gouveia (123110755) e Pedro Henriques Barros Pereira (123110565)  
+**Alunos:** Arthur Vidal Regis Gouveia (123110755) e Pedro Henriques Barros Pereira (123110565)
 
-
+[Voltar ao índice do repositório](../README.md)
 
 ## Configuração da VM e ambiente da Cloud
 
@@ -11,13 +11,12 @@ Foi criada no OpenStack LSD, projeto `Provisionamento`, a VM `vm-arthur-pedro-k8
 
 | Item | Configuração |
 | --- | --- |
-| ID da VM | `2efda93b-1f22-4bfa-bd5a-9b750b5b44b5` |
 | IP privado | `10.5.10.123` |
 | Estado observado | `ACTIVE` |
 | IP público do Octavia | `150.165.85.77` |
 | Acesso SSH pelo Octavia | Porta `22022` |
 
-O balanceador compartilhado `poi-atividades` encaminha as portas públicas 18001, 18002 e 18003 às portas 8001, 8002 e 8003 da VM. Os membros HTTP antigos foram desabilitados. O estado global `operating_status=ERROR` não teve causa determinada, mas os acessos HTTP deste grupo funcionaram.
+O balanceador compartilhado `poi-atividades` encaminha as portas públicas 18001, 18002 e 18003 às portas 8001, 8002 e 8003 da VM. Os membros HTTP antigos foram desabilitados. Durante a validação, o estado global do balanceador compartilhado apresentou `operating_status=ERROR`, sem causa determinada. Os acessos HTTP deste grupo funcionaram nos testes registrados.
 
 ## Deploy e configuração do cluster Kubernetes
 
@@ -49,6 +48,16 @@ bash scripts/validar-cluster.sh
 bash scripts/testar-aplicacoes.sh
 ```
 
+### Recursos e funcionamento dos Pods
+
+| Aplicação | CPU request | Memória request | CPU limit | Memória limit |
+| --- | ---: | ---: | ---: | ---: |
+| CPU | 500m | 256Mi | 1 | 512Mi |
+| Memória | 100m | 256Mi | 1 | 512Mi |
+| I/O | 100m | 128Mi | 1 | 512Mi |
+
+Cada Deployment mantém uma réplica da aplicação por padrão. Os três Pods de aplicação não representam todos os Pods do cluster: existem também componentes do Kubernetes e Jobs de testes. Requests orientam o agendamento e limits definem restrições de consumo. As probes HTTP em `/health` verificam prontidão e saúde dos contêineres. O I/O utiliza um volume `emptyDir` para arquivos temporários.
+
 ### Resultados
 
 - Três Pods `1/1 Running`; três Deployments com rollout concluído.
@@ -62,8 +71,10 @@ bash scripts/testar-aplicacoes.sh
 
 ## Código-fonte e artefatos complementares
 
-Os códigos-fonte disponíveis para apresentação encontram-se em [`aplicacoes/`](../aplicacoes/), 
-
-As **quatro unidades `systemd` reais** da VM foram obtidas pelo operador com `sudo systemctl cat`: [`poi-minikube.service`](../systemd/poi-minikube.service), [`poi-cpu-forward.service`](../systemd/poi-cpu-forward.service), [`poi-memory-forward.service`](../systemd/poi-memory-forward.service) e [`poi-io-forward.service`](../systemd/poi-io-forward.service). A explicação dos arquivos está em [`systemd/README.md`](../systemd/README.md). A saída exibida não mostrou drop-ins. Nas unidades reais dos forwards não há dependência explícita de `poi-minikube.service`; os forwards utilizam `Restart=always`.
+Os [códigos-fonte e exemplos de uso das APIs](../aplicacoes/README.md) estão no diretório `aplicacoes/`. As quatro unidades systemd foram obtidas com `sudo systemctl cat`. Consulte o [guia de inicialização e recuperação](../systemd/README.md) para detalhes, incluindo o tratamento de erros HTTP 502 após rollouts.
 
 As [oito capturas de evidências](../evidencias/) estão publicadas no GitHub e documentam VM, Minikube, workloads, rollouts, inicialização, testes e membros do balanceador.
+
+## Continuidade na atividade 5.2
+
+A infraestrutura foi reutilizada nos testes HPA e VPA. Após os experimentos, os três Deployments voltaram à configuração original e as APIs retornaram HTTP 200 nos testes registrados na [evidência final](../atividade-5.2/complementar/consolidacao/evidencia-final-2026-12-04.txt). Veja [Atividade 5.2](../atividade-5.2/README.md) para políticas e resultados.
